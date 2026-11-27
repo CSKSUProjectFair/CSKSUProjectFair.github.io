@@ -1,22 +1,131 @@
+/* =========================================================
+   CONTENTS
+   1. Theme tokens   (the ONLY place colors are defined)
+   2. Base
+   3. Header + dropdown
+   4. Hero
+   5. Edition page: stats, courses, projects, buttons
+   6. Footer
+   7. Landing page (pixel / arcade look)
+   8. Responsive
+
+   How theming works:
+   - Light colors live in :root, dark colors in [data-theme="dark"].
+   - Every rule below uses var(--...) only, so there are no
+     separate "dark" or "light" versions of rules anywhere else.
+   - To change a color in one mode, change its token in section 1.
+   ========================================================= */
+
+
+/* =========================================================
+   1. THEME TOKENS
+   ========================================================= */
 :root {
-    --primary-color: #0b1120;
-    --secondary-color: #3ce3d4;
-    --accent-magenta: #ff2a8d; /* Pink color extracted from 2nd edition logo */
-    --header-bg: #ffffff;         
-    --header-text: #0b1120;      
-    --bg-color: #f4f7f6;
-    --text-color: #222222;
-    --card-bg: #ffffff;
+    /* brand palette (same in both modes) */
+    --primary-color: #2D147C;
+    --accent-magenta: #F634E6;
+
+    /* accent: violet in light mode, cyan in dark mode */
+    --secondary-color: #5A2AD6;
+    --timer-color:#5A2AD6;
+    --secondary-rgb: 90, 42, 214;
+
+    /* page + surfaces */
+    --bg-color: #FAF7FF;        /* page background */
+    --section-bg: #FFFFFF;      /* edition details band */
+    --card-bg: #FFFFFF;         /* cards, stat boxes, dropdown */
+    --row-bg: #F7F2FF;          /* course rows */
+    --hover-bg: #EDE5FF;        /* hovered dropdown item */
+    --chip-bg: #EDE5FF;         /* course code chip */
+    --border-color: #E4D9FF;
+    --shadow: rgba(90, 42, 214, 0.10);
+
+    /* text */
+    --text-color: #1E0F55;      /* body text */
+    --heading-color: #2D147C;   /* card headings, stat text */
+    --title-color: #2D147C;     /* section titles, project titles, chips */
+    --glow: none;               /* text glow on headings / hovered links */
+
+    /* header + footer */
+    --header-bg: #FFFFFF;
+    --footer-bg: #EFE6FF;
+    --chrome-text: #2D147C;     /* header links + footer text */
+
+    /* hero */
+    --hero-bg: linear-gradient(135deg, #F3EBFF 0%, #DCCBFF 100%);
+    --hero-text: #2D147C;
+    --hero-title: #2D147C;
+    --hero-overlay: rgba(243, 235, 255, 0.86);   /* veil over an edition photo */
+
+    /* buttons */
+    --btn-bg: #2D147C;
+    --btn-text: #FFFFFF;
+    --btn-hover-bg: #5A2AD6;
+    --btn-hover-text: #FFFFFF;
+
+    /* landing page: pixel / arcade look */
+    --px: 'Press Start 2P', 'Courier New', ui-monospace, monospace;
+    --gold-rgb: 90, 42, 214;                 /* clock labels + calendar button */
+    --gold: rgb(var(--gold-rgb));
+    --ledge: #3A2195;                        /* bottom edge of pixel buttons */
+    --px-btn-text: #FFFFFF;
+    --px-shadow: 3px 3px 0 #BA94FF, 0 0 16px rgba(var(--secondary-rgb), 0.35);
+    --pixel-drop: rgba(90, 42, 214, 0.2);    /* hard shadow under cards / numbers */
+    --sky: radial-gradient(ellipse at 50% 15%, #FFFFFF 0%, #EADFFF 75%);
+    --scanline: rgba(90, 42, 214, 0.05);
+    --star-1: 90, 42, 214;                   /* star colors as r, g, b */
+    --star-2: 246, 52, 230;
 }
 
 [data-theme="dark"] {
-    --bg-color: #07090f;
-    --text-color: #e0e0e0;
-    --card-bg: #111522;
-    --header-bg: #111522;
-    --header-text: #ffffff;
+    --secondary-color: #45C7ED;
+    --secondary-rgb: 69, 199, 237;
+    --timer-color:#afffda;
+
+    --bg-color: #170A45;
+    --section-bg: #170A45;
+    --card-bg: #2D147C;
+    --row-bg: #2D147C;
+    --hover-bg: #3A2195;
+    --chip-bg: #3A2195;
+    --border-color: #3A2195;
+    --shadow: rgba(0, 0, 0, 0.35);
+
+    --text-color: #E8E2FF;
+    --heading-color: #FFFFFF;
+    --title-color: #45C7ED;
+    --glow: 0 0 15px rgba(69, 199, 237, 0.3);
+
+    /* darkest colors on the page: header + footer */
+    --header-bg: #0F0630;
+    --footer-bg: #0F0630;
+    --chrome-text: #FFFFFF;
+
+    --hero-bg: linear-gradient(135deg, #1A0B4D 0%, #2D147C 100%);
+    --hero-text: #FFFFFF;
+    --hero-title: #45C7ED;
+    --hero-overlay: rgba(23, 10, 69, 0.85);
+
+    --btn-bg: #45C7ED;
+    --btn-text: #2D147C;
+    --btn-hover-bg: #FFFFFF;
+    --btn-hover-text: #2D147C;
+
+    --gold-rgb: 175, 255, 218;
+    --ledge: #2A8FB0;
+    --px-btn-text: #2D147C;
+    --px-shadow: 3px 3px 0 #0F0630, 0 0 16px rgba(69, 199, 237, 0.45);
+    --pixel-drop: rgba(0, 0, 0, 0.45);
+    --sky: radial-gradient(ellipse at 50% 15%, #2D147C 0%, #1A0B4D 55%, #120838 100%);
+    --scanline: rgba(0, 0, 0, 0.14);
+    --star-1: 255, 255, 255;
+    --star-2: 255, 255, 255;
 }
 
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
 * {
     margin: 0;
     padding: 0;
@@ -37,38 +146,50 @@ body {
     margin: 0 auto;
 }
 
-/* =========================================
-   Header
-   ========================================= */
+
+/* =========================================================
+   3. HEADER + DROPDOWN
+   ========================================================= */
 header {
     background-color: var(--header-bg);
-    box-shadow: 0 2px 15px rgba(60, 227, 212, 0.15);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 15px var(--shadow);
     position: sticky;
     top: 0;
     z-index: 100;
     transition: background-color 0.3s ease;
 }
 
+header .container {
+    width: 95%;
+    max-width: none;
+    margin: 0;
+}
+
 .header-content {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 10px 0;
+    gap: 30px;
 }
 
 .logo {
-    width: 160px;
-    height: auto;
+    width: 180px;
+    height: 100px;          /* lock height so all 4 files take the exact same header height */
+    object-fit: contain;   /* scales each logo to fit inside 160×60 without cropping or stretching */
+    object-position: center;
+    display: block;        /* removes baseline inline-image gap */
 }
 
-.logo-edition2 {
+/*.logo-edition2 {
     max-height: 55px;
     width: auto;
-}
+}*/
 
 nav {
+    flex: 1;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 25px;
 }
 
@@ -80,33 +201,27 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    color: var(--header-text);
+    color: var(--chrome-text);
     font-weight: 700;
     transition: color 0.3s, text-shadow 0.3s;
 }
 
 nav a:hover {
     color: var(--secondary-color);
-    text-shadow: 0 0 10px rgba(60, 227, 212, 0.4);
+    text-shadow: var(--glow);
 }
 
+/* language + theme buttons; the divider works in both RTL and LTR */
 .nav-controls {
     display: flex;
     gap: 15px;
     align-items: center;
-    border-right: 2px solid #ccc;
-    padding-right: 15px;
+    padding-inline-start: 15px;
+    border-inline-start: 2px solid var(--border-color);
 }
 
-html[dir="ltr"] .nav-controls {
-    border-right: none;
-    border-left: 2px solid #ccc;
-    padding-right: 0;
-    padding-left: 15px;
-}
-
-[data-theme="dark"] .nav-controls {
-    border-color: #333;
+.nav-controls.no-divider {
+    border: 0;
 }
 
 .icon-btn {
@@ -114,31 +229,68 @@ html[dir="ltr"] .nav-controls {
     border: none;
     font-size: 1.3rem;
     cursor: pointer;
-    color: var(--primary-color);
-    transition: transform 0.3s ease, text-shadow 0.3s ease, color 0.3s;
+    color: var(--heading-color);
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-[data-theme="dark"] .icon-btn {
-    color: var(--secondary-color);
-}
-
 .icon-btn:hover {
     transform: scale(1.2);
-    color: var(--secondary-color);
-    text-shadow: 0 0 10px rgba(60, 227, 212, 0.5);
+    text-shadow: var(--glow);
 }
 
-/* =========================================
-   Hero Section
-   ========================================= */
+/* dropdown */
+nav ul li.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    min-width: 170px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 0;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px var(--shadow);
+    z-index: 1000;
+    flex-direction: column;
+    gap: 0;
+    list-style: none;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 18px;
+    white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--hover-bg);
+}
+
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
 .hero {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #1a1033 100%);
-    color: white;
+    background: var(--hero-bg);
+    color: var(--hero-text);
     text-align: center;
-    padding: 80px 0;
+    padding: 40px 0;
     border-bottom: 3px solid var(--secondary-color);
     position: relative;
 }
@@ -146,8 +298,8 @@ html[dir="ltr"] .nav-controls {
 .hero h1 {
     font-size: 2.5rem;
     margin-bottom: 20px;
-    color: var(--secondary-color);
-    text-shadow: 0 0 15px rgba(60, 227, 212, 0.3);
+    color: var(--hero-title);
+    text-shadow: var(--glow);
 }
 
 .hero p {
@@ -157,105 +309,100 @@ html[dir="ltr"] .nav-controls {
     opacity: 0.9;
 }
 
-/* =========================================
-   Edition Portal Cards (Landing Page)
-   ========================================= */
-.edition-selection-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 50px;
-    flex-wrap: wrap;
+/* edition page header: crumb, 01/02 numeral, title, date, stats */
+.edition-hero {
+    padding: 50px 0 60px;
 }
 
-.edition-card {
-    background-color: var(--card-bg);
-    border-radius: 16px;
-    padding: 35px 25px;
-    width: 340px;
+.edition-hero.has-photo {
+    background:
+        linear-gradient(var(--hero-overlay), var(--hero-overlay)),
+        var(--hero-img) center / cover no-repeat;
+}
+
+.edition-crumb {
+    font-size: 0.95rem;
+    margin: 0 auto 28px;
+    opacity: 0.75;
+}
+
+.edition-crumb a {
+    color: inherit;
     text-decoration: none;
-    color: var(--text-color);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
-    border: 2px solid transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    border-bottom: 1px dashed currentColor;
 }
 
-.edition-1-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--secondary-color);
-    box-shadow: 0 15px 30px rgba(60, 227, 212, 0.3);
-}
-
-.edition-2-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--accent-magenta);
-    box-shadow: 0 15px 30px rgba(255, 42, 141, 0.3);
-}
-
-.edition-card-badge {
-    background-color: rgba(60, 227, 212, 0.15);
-    color: var(--primary-color);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-[data-theme="dark"] .edition-card-badge {
+.edition-crumb a:hover {
     color: var(--secondary-color);
 }
 
-.magenta-badge {
-    background-color: rgba(255, 42, 141, 0.15) !important;
-    color: var(--accent-magenta) !important;
+.edition-crumb span[aria-hidden] {
+    margin: 0 6px;
 }
 
-.edition-card h2 {
-    font-size: 1.5rem;
-    margin-bottom: 12px;
-    color: var(--primary-color);
+.edition-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 44px;
 }
 
-[data-theme="dark"] .edition-card h2 {
-    color: #fff;
+.edition-heading > div {
+    text-align: start;
 }
 
-.edition-card p {
-    font-size: 0.95rem;
-    margin-bottom: 25px;
+.hero .edition-heading h1 {
+    margin-bottom: 6px;
+}
+
+.edition-hero-num {
+    font-family: var(--px);
+    font-size: 3rem;
+    line-height: 1;
+    direction: ltr;
+    color: var(--secondary-color);
+    text-shadow: 4px 4px 0 var(--pixel-drop), var(--glow);
+}
+
+.hero .edition-date {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
     opacity: 0.8;
 }
 
-.portal-btn {
-    width: 100%;
-    margin-top: auto;
+.edition-hero .stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 230px));   /* 4 equal tiles */
+    justify-content: center;
+    margin-bottom: 0;
+    gap: 24px;
 }
 
-/* =========================================
-   Details and Stats
-   ========================================= */
-.edition-details {
-    padding: 60px 0;
-    background-color: var(--card-bg);
-    transition: background-color 0.3s;
+.edition-hero .stat-box {
+    min-width: 0;
+    padding: 22px 16px;
 }
 
 .section-title {
     text-align: center;
-    color: var(--primary-color);
+    color: var(--title-color);
     margin-bottom: 40px;
     font-size: 2rem;
 }
 
-[data-theme="dark"] .section-title {
-    color: var(--secondary-color);
+
+/* =========================================================
+   5. EDITION PAGES: stats, courses, projects, buttons
+   ========================================================= */
+.edition-details {
+    padding: 60px 0;
+    background-color: var(--section-bg);
+    transition: background-color 0.3s;
 }
 
+/* stats */
 .stats-container {
     display: flex;
     justify-content: center;
@@ -265,27 +412,28 @@ html[dir="ltr"] .nav-controls {
 }
 
 .stat-box {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #111522 100%);
-    color: white;
+    background: var(--card-bg);
+    color: var(--heading-color);
     padding: 25px 40px;
     border-radius: 15px;
     text-align: center;
     min-width: 220px;
+    border: 1px solid var(--border-color);
     border-bottom: 4px solid var(--secondary-color);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 20px var(--shadow);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .stat-box:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(60, 227, 212, 0.2);
+    box-shadow: 0 10px 25px rgba(var(--secondary-rgb), 0.2);
 }
 
 .stat-box h3 {
     font-size: 3rem;
     color: var(--secondary-color);
     margin-bottom: 5px;
-    text-shadow: 0 0 10px rgba(60, 227, 212, 0.4);
+    text-shadow: var(--glow);
 }
 
 .stat-box p {
@@ -294,60 +442,99 @@ html[dir="ltr"] .nav-controls {
     margin: 0;
 }
 
-.courses-wrapper {
-    max-width: 800px;
-    margin: 0 auto;
+/* courses tile in the header: links down to the course filter */
+a.stat-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.courses-title {
-    text-align: center;
-    color: var(--primary-color);
-    margin-bottom: 25px;
-    font-size: 1.4rem;
-}
-
-[data-theme="dark"] .courses-title {
-    color: #fff;
-}
-
-.courses-list {
-    list-style: none;
-    padding: 0;
-}
-
-.courses-list li {
-    background-color: var(--bg-color);
-    margin-bottom: 12px;
-    padding: 15px 20px;
-    border-radius: 8px;
-    border-right: 4px solid var(--secondary-color);
+/* course filter above the projects grid */
+.course-filter {
     display: flex;
-    align-items: center;
-    gap: 15px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    font-weight: 500;
-    transition: background-color 0.3s;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 1000px;
+    margin: -10px auto 40px;
 }
 
-html[dir="ltr"] .courses-list li {
-    border-right: none;
-    border-left: 4px solid var(--secondary-color);
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    padding-inline-end: 6px;
+    background: var(--card-bg);
+    color: var(--heading-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 6px var(--shadow);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-chip > span:first-child:not(.course-code) {
+    padding-inline-start: 16px;   /* the "All" chip has no code part */
+}
+
+.filter-chip:hover {
+    border-color: var(--secondary-color);
+}
+
+.filter-chip:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+.filter-chip.is-active {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
 }
 
 .course-code {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-    padding: 6px 12px;
-    border-radius: 6px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    background-color: var(--chip-bg);
+    color: var(--title-color);
+    padding: 8px 14px;
     font-weight: bold;
-    font-size: 0.95rem;
-    min-width: 90px;
+    white-space: nowrap;
+}
+
+.filter-chip.is-active .course-code {
+    background: rgba(255, 255, 255, 0.18);
+    color: inherit;
+}
+
+.chip-count {
+    min-width: 26px;
+    margin: 6px 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--title-color);
+    font-size: 0.85rem;
+    font-weight: bold;
     text-align: center;
 }
 
-/* =========================================
-   Projects Section
-   ========================================= */
+.filter-chip.is-active .chip-count {
+    background: var(--btn-text);
+    color: var(--btn-bg);
+}
+
+.project-card.is-hidden {
+    display: none;
+}
+
+/* projects */
 .projects-section {
     padding: 60px 0;
 }
@@ -360,59 +547,45 @@ html[dir="ltr"] .courses-list li {
 
 .project-card {
     background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 5px 15px var(--shadow);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
-    border: 1px solid rgba(0,0,0,0.08);
-}
-
-[data-theme="dark"] .project-card {
-    border-color: #222;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
 .project-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(60, 227, 212, 0.2);
     border-color: var(--secondary-color);
+    box-shadow: 0 10px 25px rgba(var(--secondary-rgb), 0.2);
 }
 
 .project-content {
     padding: 25px;
 }
 
+.project-card h3 {
+    color: var(--title-color);
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 20px;
+    min-height: 80px;
+}
+
 .badge {
-    background-color: rgba(60, 227, 212, 0.15);
-    color: var(--primary-color);
+    background-color: rgba(var(--secondary-rgb), 0.12);
+    color: var(--title-color);
+    border: 1px solid rgba(var(--secondary-rgb), 0.3);
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: bold;
     display: inline-block;
     margin-bottom: 15px;
-    border: 1px solid rgba(60, 227, 212, 0.3);
-}
-
-[data-theme="dark"] .badge {
-    color: var(--secondary-color);
-}
-
-.project-card h3 {
-    color: var(--primary-color);
-    margin-bottom: 15px;
-}
-
-[data-theme="dark"] .project-card h3 {
-    color: var(--secondary-color);
-}
-
-.project-card p {
-    font-size: 0.95rem;
-    color: var(--text-color);
-    opacity: 0.85;
-    margin-bottom: 20px;
-    min-height: 80px;
 }
 
 .team {
@@ -421,122 +594,61 @@ html[dir="ltr"] .courses-list li {
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 20px;
-    border-right: 3px solid var(--primary-color);
+    border-inline-start: 3px solid var(--secondary-color);
 }
 
-html[dir="ltr"] .team {
-    border-right: none;
-    border-left: 3px solid var(--primary-color);
+.team-names {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-[data-theme="dark"] .team {
-    border-color: var(--secondary-color);
+.team-names li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 500;
 }
 
+.team-names li:last-child {
+    border-bottom: none;
+}
+
+/* button */
 .btn {
     display: inline-block;
     padding: 10px 20px;
-    background-color: var(--primary-color);
-    color: #ffffff;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
-    transition: all 0.3s;
     text-align: center;
+    transition: all 0.3s;
 }
 
 .btn:hover {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-    box-shadow: 0 0 10px rgba(60, 227, 212, 0.5);
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+    box-shadow: 0 0 10px rgba(var(--secondary-rgb), 0.5);
 }
 
-[data-theme="dark"] .btn {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-}
 
-[data-theme="dark"] .btn:hover {
-    background-color: #ffffff;
-}
-
-/* =========================================
-   Edition 2 Theme Customization
-   ========================================= */
-.edition-2-theme {
-    --primary-color: #0b0e40;
-    --secondary-color: #4be1e6;       /* السماوي/الفيروزي المضيء الصحيح للشعار */
-    --accent-magenta: #ff2a8d;        
-}
-
-.edition-2-theme header {
-    box-shadow: 0 2px 15px rgba(75, 225, 230, 0.15);
-}
-
-.hero-edition2 {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #150f2b 100%);
-    border-bottom: 3px solid var(--secondary-color);
-}
-
-.hero-edition2 h1 {
-    color: var(--secondary-color);
-    text-shadow: 0 0 15px rgba(75, 225, 230, 0.4);
-}
-
-.section-title-edition2 {
-    color: var(--secondary-color) !important;
-}
-
-.edition-2-theme .stat-box {
-    border-bottom: 4px solid var(--secondary-color) !important;
-}
-
-.edition-2-theme .stat-box h3 {
-    color: var(--secondary-color) !important;
-    text-shadow: 0 0 10px rgba(75, 225, 230, 0.4);
-}
-
-.badge-magenta {
-    background-color: rgba(255, 42, 141, 0.15);
-    color: var(--accent-magenta);
-    border: 1px solid rgba(255, 42, 141, 0.3);
-}
-
-.edition-2-theme .courses-list li {
-    border-right: 4px solid var(--secondary-color);
-}
-
-html[dir="ltr"] .edition-2-theme .courses-list li {
-    border-right: none;
-    border-left: 4px solid var(--secondary-color);
-}
-
-.edition-2-theme .course-code {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-.edition-2-theme .btn-magenta {
-    background-color: var(--secondary-color) !important;
-    color: var(--primary-color) !important;
-}
-
-.edition-2-theme .btn-magenta:hover {
-    background-color: #35c7cd !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 12px rgba(75, 225, 230, 0.5) !important;
-}
-
-/* =========================================
-   Footer
-   ========================================= */
+/* =========================================================
+   6. FOOTER
+   ========================================================= */
 footer {
-    background-color: var(--primary-color);
-    color: #ffffff;
+    background-color: var(--footer-bg);
+    color: var(--chrome-text);
     text-align: center;
     padding: 30px 0;
     margin-top: 40px;
     border-top: 2px solid var(--secondary-color);
+}
+
+.footer-credit {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.8;
 }
 
 .linkedin-link {
@@ -552,102 +664,386 @@ footer {
     text-shadow: 0 0 10px var(--secondary-color);
 }
 
-.linkedin-link-edition2 {
-    color: var(--secondary-color);
+
+/* =========================================================
+   7. LANDING PAGE (body.welcome-page): pixel / arcade look
+   Scoped to .welcome-page so the edition pages are untouched.
+   ========================================================= */
+
+/* hero: night sky (light mode: pale sky) + faint scanlines */
+.welcome-page .portal-hero {
+    overflow: hidden;
+    padding-bottom: 40px;
+    background:
+        radial-gradient(1.5px 1.5px at 12% 22%, rgba(var(--star-1), .6), transparent),
+        radial-gradient(1px 1px at 33% 68%, rgba(var(--star-1), .45), transparent),
+        radial-gradient(1.5px 1.5px at 58% 14%, rgba(var(--star-2), .5), transparent),
+        radial-gradient(1px 1px at 77% 52%, rgba(var(--star-1), .45), transparent),
+        radial-gradient(1.5px 1.5px at 91% 24%, rgba(var(--star-1), .6), transparent),
+        radial-gradient(1px 1px at 46% 86%, rgba(var(--star-2), .4), transparent),
+        var(--sky);
+    background-size: 340px 300px, 340px 300px, 340px 300px, 340px 300px, 340px 300px, 340px 300px, auto;
 }
 
-.linkedin-link-edition2:hover {
-    text-shadow: 0 0 10px var(--secondary-color);
+.welcome-page .portal-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--scanline) 3px 4px);
 }
 
-/* =========================================
-   Responsive Media Queries
-   ========================================= */
-@media (max-width: 768px) {
-    .header-content {
-        flex-direction: column;
-        gap: 15px;
-    }
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-    .nav-controls {
-        border-right: none;
-        border-left: none;
-        border-top: 1px solid #ccc;
-        padding-top: 10px;
-        padding-right: 0;
-        padding-left: 0;
-    }
-    [data-theme="dark"] .nav-controls {
-        border-top-color: #333;
-    }
-    html[dir="ltr"] .nav-controls {
-        border-left: none;
-    }
-    .hero h1 {
-        font-size: 2rem;
-    }
-    .stats-container {
-        gap: 15px;
-    }
-    .stat-box {
-        min-width: 100%;
-    }
-    .courses-list li {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
+.welcome-page .portal-hero .container {
+    position: relative;
+    z-index: 2;
 }
 
-countdown-section {
-    margin-top: 40px;
-    background: rgba(11, 17, 32, 0.4);
-    border: 1px solid rgba(60, 227, 212, 0.3);
-    padding: 25px;
-    border-radius: 16px;
+.welcome-page .portal-hero h1 {
+    text-shadow: var(--px-shadow);
+}
+
+.welcome-page .section-title {
+    margin-top: 60px;
+    color: var(--hero-text);
+}
+
+/* pixel countdown clock */
+.px-clock-wrap {
+    margin: 0 auto;
     max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
 }
 
-.countdown-section h3 {
-    color: var(--secondary-color);
-    font-size: 1.15rem;
-    margin-bottom: 20px;
+.px-clock-title {
+    color: var(--gold);
+    font-size: 1.05rem;
+    font-weight: 700;
     text-align: center;
+    margin: 0;
 }
 
-.countdown-timer {
+.px-clock {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(4px, 1.6vw, 14px);
+    direction: ltr;
+}
+
+.px-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.px-unit span,
+.px-sep {
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 6.4vw, 3rem);
+    line-height: 1.1;
+}
+
+.px-unit span {
+    color: var(--timer-color);
+    font-variant-numeric: tabular-nums;
+    text-shadow: var(--px-shadow);
+}
+
+.px-unit span.flip {
+    animation: px-flip .35s steps(4);
+}
+
+.px-unit p {
+    margin: 10px 0 0;
+    font-size: clamp(.72rem, 2.4vw, .95rem);
+    font-weight: 700;
+    color: var(--gold);
+    opacity: .85;
+}
+
+/* magenta is reserved for highlights: the clock colons */
+.px-sep {
+    color: var(--accent-magenta);
+    text-shadow: 0 0 10px rgba(246, 52, 230, 0.5);
+    animation: px-colon 1s steps(1) infinite;
+}
+
+@keyframes px-flip {
+    0%   { opacity: .15; transform: translateY(-6px); }
+    100% { opacity: 1;   transform: none; }
+}
+
+@keyframes px-colon {
+    50% { opacity: .15; }
+}
+
+/* arcade buttons: notched corners, solid ledge, press-down */
+.px-btn,
+.welcome-page .portal-btn {
+    --c: var(--secondary-color);
+    position: relative;
+    display: inline-block;
+    margin: 4px;
+    border: 0;
+    border-radius: 0;
+    background: var(--c);
+    color: var(--px-btn-text);
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.3;
+    padding: 14px 20px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 -4px 0 0 var(--c), 0 4px 0 0 var(--c), -4px 0 0 0 var(--c), 4px 0 0 0 var(--c), 0 8px 0 0 var(--ledge);
+    transition: transform .06s steps(1), box-shadow .06s steps(1);
+}
+
+.px-btn:hover,
+.welcome-page .portal-btn:hover {
+    filter: brightness(1.12);
+    background: var(--c);
+    color: var(--px-btn-text);
+}
+
+.px-btn:active,
+.welcome-page .edition-card:active .portal-btn {
+    transform: translateY(4px);
+    box-shadow: 0 -4px 0 0 var(--c), 0 4px 0 0 var(--c), -4px 0 0 0 var(--c), 4px 0 0 0 var(--c), 0 4px 0 0 var(--ledge);
+}
+
+.px-btn:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 6px;
+}
+
+/* outlined variant: "add to calendar" */
+.px-btn-cal {
+    --c: var(--gold);
+    background: rgba(var(--gold-rgb), .06);
+    color: var(--gold);
+    font-size: .9rem;
+    padding: 9px 16px;
+    box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c);
+}
+
+.px-btn-cal:hover {
+    background: rgba(var(--gold-rgb), .16);
+    color: var(--gold);
+}
+
+.px-btn-cal:active {
+    box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c);
+}
+
+/* action buttons row (register + calendar) */
+.px-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+/* primary registration button (magenta arcade accent) */
+.px-btn-reg {
+    --c: var(--accent-magenta);
+    --ledge: #9E1492;
+    color: #FFFFFF;
+    font-size: .92rem;
+    padding: 10px 18px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c), 0 7px 0 0 var(--ledge);
+}
+
+.px-btn-reg:hover {
+    color: #FFFFFF;
+}
+
+.px-btn-reg:active {
+    box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c), 0 3px 0 0 var(--ledge);
+}
+
+.reg-timer {
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.reg-timer .px-unit span,
+.reg-timer .px-sep {
+    font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.reg-timer .px-unit span {
+    color: #FFFFFF;
+}
+
+.reg-timer .px-sep {
+    color: #FFE4FC;
+    text-shadow: none;
+}
+
+.reg-timer .px-unit p {
+    margin: 3px 0 0;
+    font-size: 0.72rem;
+    color: #FFFFFF;
+    opacity: 0.92;
+}
+
+/* "pick an edition" label (if used) */
+.welcome-page .pick-label {
+    margin-top: 48px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--hero-text);
+}
+
+.welcome-page .pick-label::before {
+    content: '▼ ';
+    color: var(--gold);
+    font-size: .8em;
+}
+
+/* edition cards: arcade panels with a pixel border */
+.edition-selection-grid {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 30px;
     flex-wrap: wrap;
 }
 
-.time-box {
-    background: var(--card-bg, #111522);
-    border: 2px solid var(--secondary-color);
-    border-radius: 12px;
-    padding: 12px 18px;
-    min-width: 80px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(60, 227, 212, 0.15);
-}
-
-.time-box span {
-    display: block;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: var(--secondary-color);
-}
-
-.time-box p {
-    font-size: 0.85rem;
-    opacity: 0.9;
-    margin-top: 4px;
+.welcome-page .edition-card {
+    --ec: var(--secondary-color);
+    width: min(340px, 92vw);
+    margin: 6px;
+    padding: 36px 26px 30px;
+    background: var(--card-bg);
     color: var(--text-color);
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 -4px 0 0 var(--ec), 0 4px 0 0 var(--ec), -4px 0 0 0 var(--ec), 4px 0 0 0 var(--ec), 10px 12px 0 0 var(--pixel-drop);
+    transition: transform .12s steps(2), box-shadow .12s steps(2);
+}
+
+.welcome-page .edition-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 0 -4px 0 0 var(--ec), 0 4px 0 0 var(--ec), -4px 0 0 0 var(--ec), 4px 0 0 0 var(--ec), 16px 18px 0 0 var(--pixel-drop);
+}
+
+.welcome-page .edition-card:active {
+    transform: translate(2px, 2px);
+}
+
+.welcome-page .edition-card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+    color: var(--heading-color);
+}
+
+/* big pixel edition number */
+.welcome-page .edition-num {
+    font-family: var(--px);
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: .06em;
+    direction: ltr;
+    color: var(--ec);
+    margin-bottom: 16px;
+    text-shadow: 4px 4px 0 var(--pixel-drop), 0 0 16px var(--ec);
+}
+
+/* buttons line up at the bottom of both cards */
+.welcome-page .portal-btn {
+    width: calc(100% - 8px);
+    margin: auto 4px 4px;
+}
+
+/* a tiny dino running along the bottom edge of the hero */
+.welcome-page .portal-hero > .px-runner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 47px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.px-runner::before {
+    content: '';
+    position: absolute;
+    left: -60px;
+    bottom: 0;
+    width: 44px;
+    height: 47px;
+    background: url('assets/dino-sprite-2x-cyan.png') -927px -1px / 1220.5px 65px no-repeat;
+    image-rendering: pixelated;
+    animation: px-run 9s linear infinite, px-step .24s steps(1) infinite;
+}
+
+@keyframes px-run  { from { left: -60px; } to { left: 100%; } }
+@keyframes px-step { 0% { background-position: -927px -1px; } 50% { background-position: -971px -1px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .px-sep, .px-unit span.flip, .px-runner::before { animation: none; }
+    .px-runner::before { left: 8%; }
+}
+
+
+/* =========================================================
+   8. RESPONSIVE
+   ========================================================= */
+   @media (max-width: 768px) {
+       .header-content,
+       nav {
+           flex-direction: row;
+           align-items: center;
+           justify-content: space-between;
+           gap: 10px;
+       }
+
+       .logo {
+               width: 110px;
+               height: 42px;
+           }
+
+       nav ul {
+           gap: 10px;
+           font-size: 0.85rem;
+       }
+
+       nav a {
+           white-space: nowrap;
+       }
+
+       .nav-controls {
+           padding-inline-start: 8px;
+           padding-top: 0;
+           gap: 8px;
+           border-inline-start: 1px solid var(--border-color);
+           border-top: 0;
+       }
+
+       .icon-btn {
+           font-size: 1rem;
+       }
+   }
+@media (max-width: 480px) {
+    .welcome-page .portal-hero {
+        padding-top: 56px;
+    }
 }
