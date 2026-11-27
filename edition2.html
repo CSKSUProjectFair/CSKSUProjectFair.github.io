@@ -6,20 +6,27 @@
     <title data-ar="معرض العالمات - النسخة الثانية | KSU" data-en="Computer Scientists Fair - 2nd Edition | KSU">معرض العالمات - النسخة الثانية | KSU</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> <!-- pixel 01 / 02 numeral -->
 </head>
 <body class="edition-2-theme">
 
     <header>
         <div class="container header-content">
              <a href="index.html">
-                <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" alt="شعار معرض العالمات - النسخة الثانية" class="logo">
+                <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" data-logo-light="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" data-logo-dark="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/logo-new-dark.png" alt="شعار معرض العالمات - النسخة الثانية" class="logo">
              </a>
             <nav>
                 <ul>
                     <li><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
-                    <li><a href="#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>
-                    <li><a href="#stats" data-ar="الأرقام والمقررات" data-en="Stats & Courses">الأرقام والمقررات</a></li>
-                    <li><a href="#projects" data-ar="المشاريع المشاركة" data-en="Projects">المشاريع المشاركة</a></li>
+                    <!--<li><a href="index.html#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>-->
+                    <li class="dropdown">
+                        <a href="#editions" id="editionsDropdownToggle" data-ar="نسخ المعرض ▾" data-en="Fair Editions ▾">نسخ المعرض ▾</a>
+                        <ul class="dropdown-menu" id="editionsDropdownMenu">
+                            <li><a href="edition1.html" data-ar="النسخة الأولى" data-en="1st Edition">النسخة الأولى</a></li>
+                            <li><a href="edition2.html" data-ar="النسخة الثانية" data-en="2nd Edition">النسخة الثانية</a></li>
+                        </ul>
+                    </li>
+                    <!--<li><a href="#projects" data-ar="المشاريع المشاركة" data-en="Projects">المشاريع المشاركة</a></li>-->
                 </ul>
                 <div class="nav-controls">
                     <button id="lang-toggle" class="icon-btn">EN</button>
@@ -29,108 +36,149 @@
         </div>
     </header>
 
-    <section class="hero hero-edition2" id="about">
+    <section class="hero edition-hero" id="top">
+        <!-- To add a photo behind this header: add class="has-photo" and
+             style="--hero-img: url('images/YOUR-PHOTO.jpeg')" to this <section>. -->
         <div class="container">
-            <h1 data-ar="النسخة الثانية من معرض العالمات ✨" data-en="The 2nd Edition of Computer Scientists Fair ✨">النسخة الثانية من معرض العالمات ✨</h1>
-            <p data-ar="استمراراً لنجاح المبادرة، انطلقت النسخة الثانية لتعرض أحدث ابتكارات طالبات قسم علوم الحاسب في جامعة الملك سعود، وتوسيع نطاق مشاركة المقررات الدراسية." data-en="Continuing the success of the initiative, the 2nd Edition showcases the latest innovations by CS female students at KSU across an expanded range of courses.">استمراراً لنجاح المبادرة، انطلقت النسخة الثانية لتعرض أحدث ابتكارات طالبات قسم علوم الحاسب في جامعة الملك سعود، وتوسيع نطاق مشاركة المقررات الدراسية.</p>
-        </div>
-    </section>
+            <!--<p class="edition-crumb">
+                <a href="index.html#editions" data-ar="نسخ المعرض" data-en="Fair Editions">نسخ المعرض</a>
+                <span aria-hidden="true">/</span>
+                <span data-ar="النسخة الثانية" data-en="2nd Edition">النسخة الثانية</span>
+            </p>-->
+            <div class="edition-heading">
+                <span class="edition-hero-num" aria-hidden="true">02</span>
+                <div>
+                    <h1 data-ar="النسخة الثانية من معرض عالمات الحاسب " data-en="The 2nd Edition of Computer Scientists Fair ">النسخة الثانية من معرض عالمات الحاسب ✨</h1>
+                    <p class="edition-date" data-ar="الفصل الثاني 1447هـ · 2026" data-en="Second Semester 1447 AH · 2026">الفصل الثاني 1447هـ · 2026</p>
+                </div>
+            </div>
 
-    <section class="edition-details" id="stats">
-        <div class="container">
-            <h2 class="section-title section-title-edition2" data-ar="أرقام ومقررات النسخة الثانية" data-en="2nd Edition Numbers & Courses">أرقام ومقررات النسخة الثانية</h2>
-            
             <div class="stats-container">
-                <div class="stat-box stat-box-edition2">
-                    <h3>22</h3>
+                <div class="stat-box">
+                    <h3>20</h3>
                     <p data-ar="مشروعاً مبتكراً" data-en="Innovative Projects">مشروعاً مبتكراً</p>
                 </div>
-                <div class="stat-box stat-box-edition2">
+                <a href="#projects" class="stat-box stat-link">
+                    <h3>7</h3>
+                    <p data-ar="مقررات مشاركة" data-en="Participating Courses">مقررات مشاركة</p>
+                </a>
+                <div class="stat-box">
                     <h3>69</h3>
                     <p data-ar="طالبة مشاركة" data-en="Participating Students">طالبة مشاركة</p>
                 </div>
-                <div class="stat-box stat-box-edition2">
+                <div class="stat-box">
                     <h3>+179</h3>
                     <p data-ar="زائر وزائرة" data-en="Fair Visitors">زائر وزائرة</p>
                 </div>
             </div>
-
-            <div class="courses-wrapper">
-                <h3 class="courses-title" data-ar="استهلت النسخة الثانية بمشاركة 7 مقررات:" data-en="The second edition launched with 7 courses:">استهلت النسخة الثانية بمشاركة 7 مقررات:</h3>
-                <ul class="courses-list">
-                    <li><span class="course-code" data-ar="عال 220" data-en="CSC 220">عال 220</span> <span data-ar="تنظيم الحاسبات" data-en="Computer Organization">تنظيم الحاسبات</span></li>
-                    <li><span class="course-code" data-ar="عال 113" data-en="CSC 113">عال 113</span> <span data-ar="برمجة حاسبات 2" data-en="Computer Programming 2">برمجة حاسبات 2</span></li>
-                    <li><span class="course-code" data-ar="عال 343" data-en="CSC 343">عال 343</span> <span data-ar="تحليل وتصميم الأنظمة" data-en="Systems Analysis and Design">تحليل وتصميم الأنظمة</span></li>
-                    <li><span class="course-code" data-ar="عال 457" data-en="CSC 457">عال 457</span> <span data-ar="تقنيات الويب" data-en="Internet Technologies">تقنيات الويب</span></li>
-                    <li><span class="course-code" data-ar="عال 440" data-en="CSC 440">عال 440</span> <span data-ar="التفاعلية بين الإنسان والحاسب" data-en="Human Computer Interaction">التفاعلية بين الإنسان والحاسب</span></li>
-                    <li><span class="course-code" data-ar="عال 429" data-en="CSC 429">عال 429</span> <span data-ar="أمن الحاسبات" data-en="Computer Security">أمن الحاسبات</span></li>
-                    <li><span class="course-code" data-ar="عال 479" data-en="CSC 479">عال 479</span> <span data-ar="التدريب الميداني" data-en="Field Experience">التدريب الميداني</span></li>
-                </ul>
-            </div>
         </div>
     </section>
 
+
     <section class="projects-section" id="projects">
         <div class="container">
-            <h2 class="section-title section-title-edition2" data-ar="مشاريع النسخة الثانية" data-en="2nd Edition Projects">مشاريع النسخة الثانية</h2>
-            
+            <h2 class="section-title" data-ar="المشاريع المشاركة" data-en="Participating Projects">المشاريع المشاركة</h2>
+
+            <div class="course-filter" role="group" aria-label="تصفية المشاريع حسب المقرر">
+                <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
+                    <span data-ar="الكل" data-en="All">الكل</span>
+                    <span class="chip-count">20</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="440" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 440" data-en="CSC 440">عال 440</span>
+                    <span data-ar="التفاعلية بين الإنسان والحاسب" data-en="Human Computer Interaction">التفاعلية بين الإنسان والحاسب</span>
+                    <span class="chip-count">7</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="113" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 113" data-en="CSC 113">عال 113</span>
+                    <span data-ar="برمجة حاسبات 2" data-en="Computer Programming 2">برمجة حاسبات 2</span>
+                    <span class="chip-count">6</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="343" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 343" data-en="CSC 343">عال 343</span>
+                    <span data-ar="تحليل وتصميم الأنظمة" data-en="Systems Analysis and Design">تحليل وتصميم الأنظمة</span>
+                    <span class="chip-count">3</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="220" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 220" data-en="CSC 220">عال 220</span>
+                    <span data-ar="تنظيم الحاسبات" data-en="Computer Organization">تنظيم الحاسبات</span>
+                    <span class="chip-count">1</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="457" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 457" data-en="CSC 457">عال 457</span>
+                    <span data-ar="تقنيات الويب" data-en="Internet Technologies">تقنيات الويب</span>
+                    <span class="chip-count">1</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="429" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 429" data-en="CSC 429">عال 429</span>
+                    <span data-ar="أمن الحاسبات" data-en="Computer Security">أمن الحاسبات</span>
+                    <span class="chip-count">1</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="479" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 479" data-en="CSC 479">عال 479</span>
+                    <span data-ar="التدريب الميداني" data-en="Field Experience">التدريب الميداني</span>
+                    <span class="chip-count">1</span>
+                </button>
+            </div>
+
+
             <div class="projects-grid">
 
                 <!-- 👑 أفضل مشروع في المعرض وأفضل مشروع في مقرر عال 113 -->
-                <div class="project-card project-card-edition2" style="border: 2px solid #ffd700; box-shadow: 0 10px 25px rgba(255, 215, 0, 0.25);"> 
+                <div class="project-card project-card-edition2" data-course="113" style="border: 2px solid #F634E6; box-shadow: 0 10px 25px rgba(246, 52, 230, 0.25);">
                     <img src="images/Football1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Football2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Football3.PNG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="👑 أفضل مشروع في المعرض" data-en="👑 Best Project in Fair">👑 أفضل مشروع في المعرض</span>
-                        <span class="badge badge-magenta" style="background-color: #ffd700; color: #2b1b54; border-color: #ffd700;" data-ar="🏆 أفضل مشروع - عال 113" data-en="🏆 Best Project - CSC 113">🏆 أفضل مشروع - عال 113</span>
-                        <span class="badge badge-magenta" data-ar="عال 113 – برمجة حاسبات 2" data-en="CSC 113 - Computer Programming 2">عال 113 – برمجة حاسبات 2</span> 
-                        <h3 data-ar="نظام إدارة ومحاكاة بطولات كرة القدم 🏆" data-en="Football Tournament Simulation System 🏆">نظام إدارة ومحاكاة بطولات كرة القدم 🏆</h3> 
-                        <p data-ar="نظام لإدارة البطولات الكروية ومحاكاة مبارياتها عبر واجهة رسومية بناءً على عوامل الانسجام والقوة الهجومية والدفاعية بلغة جافا." data-en="A football tournament management and match simulation system with an interactive GUI, developed in Java.">نظام لإدارة البطولات الكروية ومحاكاة مبارياتها عبر واجهة رسومية بناءً على عوامل الانسجام والقوة الهجومية والدفاعية بلغة جافا.</p> 
-                        <div class="team"> 
-                            <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> 
-                            <span data-ar="عائشة سلطه جي، ديما العويرضي، تالة الغريري" data-en="Aisha Saltaji, Deema Alaowairdhi, Talah Alghurayri">عائشة سلطه جي، ديما العويرضي، تالة الغريري</span> 
-                        </div> 
-                        <a href="https://github.com/aishasaltaji06/football-tournament-system" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a> 
-                    </div> 
+                        <span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="👑 أفضل مشروع في المعرض" data-en="👑 Best Project in Fair">👑 أفضل مشروع في المعرض</span>
+                        <span class="badge badge-magenta" style="background-color: #AFFFDA; color: #2D147C; border-color: #AFFFDA;" data-ar="🏆 أفضل مشروع - عال 113" data-en="🏆 Best Project - CSC 113">🏆 أفضل مشروع - عال 113</span>
+                        <span class="badge badge-magenta" data-ar="عال 113 – برمجة حاسبات 2" data-en="CSC 113 - Computer Programming 2">عال 113 – برمجة حاسبات 2</span>
+                        <h3 data-ar="نظام إدارة ومحاكاة بطولات كرة القدم 🏆" data-en="Football Tournament Simulation System 🏆">نظام إدارة ومحاكاة بطولات كرة القدم 🏆</h3>
+                        <p data-ar="نظام لإدارة البطولات الكروية ومحاكاة مبارياتها عبر واجهة رسومية بناءً على عوامل الانسجام والقوة الهجومية والدفاعية بلغة جافا." data-en="A football tournament management and match simulation system with an interactive GUI, developed in Java.">نظام لإدارة البطولات الكروية ومحاكاة مبارياتها عبر واجهة رسومية بناءً على عوامل الانسجام والقوة الهجومية والدفاعية بلغة جافا.</p>
+                        <div class="team">
+                            <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong>
+                            <span data-ar="عائشة سلطه جي، ديما العويرضي، تالة الغريري" data-en="Aisha Saltaji, Deema Alaowairdhi, Talah Alghurayri">عائشة سلطه جي، ديما العويرضي، تالة الغريري</span>
+                        </div>
+                        <a href="https://github.com/aishasaltaji06/football-tournament-system" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                    </div>
                 </div>
 
                 <!-- 🏆 أفضل مشروع في مقرر عال 343 -->
-                <div class="project-card project-card-edition2" style="border: 2px solid #ffd700; box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);"> 
+                <div class="project-card project-card-edition2" data-course="343" style="border: 2px solid #F634E6; box-shadow: 0 10px 25px rgba(246, 52, 230, 0.25);">
                     <img src="images/Nibras1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Nibras2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Nibras3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
-                    <div class="project-content"> 
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="🏆 أفضل مشروع - عال 343" data-en="🏆 Best Project - CSC 343">🏆 أفضل مشروع - عال 343</span>
-                        <span class="badge badge-magenta" data-ar="عال 343 – تحليل وتصميم الأنظمة" data-en="CSC 343 - Systems Analysis and Design">عال 343 – تحليل وتصميم الأنظمة</span> 
-                        <h3 data-ar="نبراس 💡" data-en="Nibras 💡">نبراس 💡</h3> 
-                        <p data-ar="منصة رقمية لتنظيم الانضمام للأندية الطلابية بجامعة الملك سعود مع مساعد ذكي يقدم توصيات بناءً على الاهتمامات، ولوحات تحكم للقادة والمسؤولين." data-en="A digital platform to streamline joining KSU student clubs with an AI assistant for personalized recommendations.">منصة رقمية لتنظيم الانضمام للأندية الطلابية بجامعة الملك سعود مع مساعد ذكي يقدم توصيات بناءً على الاهتمامات، ولوحات تحكم للقادة والمسؤولين.</p> 
-                        <div class="team"> 
-                            <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> 
-                            <span data-ar="أمل السعدون، فاطمة المطيري، نجلاء المطيري، شهد المطيري، خلود عبدالله" data-en="Amal Alsaadoun, Fatmah Almutairi, Najla Almotairy, Shahad Al-Mutairi, Khulood Abdullah">أمل السعدون، فاطمة المطيري، نجلاء المطيري، شهد المطيري، خلود عبدالله</span> 
+                    <div class="project-content">
+                        <span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="🏆 أفضل مشروع - عال 343" data-en="🏆 Best Project - CSC 343">🏆 أفضل مشروع - عال 343</span>
+                        <span class="badge badge-magenta" data-ar="عال 343 – تحليل وتصميم الأنظمة" data-en="CSC 343 - Systems Analysis and Design">عال 343 – تحليل وتصميم الأنظمة</span>
+                        <h3 data-ar="نبراس 💡" data-en="Nibras 💡">نبراس 💡</h3>
+                        <p data-ar="منصة رقمية لتنظيم الانضمام للأندية الطلابية بجامعة الملك سعود مع مساعد ذكي يقدم توصيات بناءً على الاهتمامات، ولوحات تحكم للقادة والمسؤولين." data-en="A digital platform to streamline joining KSU student clubs with an AI assistant for personalized recommendations.">منصة رقمية لتنظيم الانضمام للأندية الطلابية بجامعة الملك سعود مع مساعد ذكي يقدم توصيات بناءً على الاهتمامات، ولوحات تحكم للقادة والمسؤولين.</p>
+                        <div class="team">
+                            <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong>
+                            <span data-ar="أمل السعدون، فاطمة المطيري، نجلاء المطيري، شهد المطيري، خلود عبدالله" data-en="Amal Alsaadoun, Fatmah Almutairi, Najla Almotairy, Shahad Al-Mutairi, Khulood Abdullah">أمل السعدون، فاطمة المطيري، نجلاء المطيري، شهد المطيري، خلود عبدالله</span>
                         </div>
-                    </div> 
+                    </div>
                 </div>
 
                 <!-- 🏆 أفضل مشروع في مقرر عال 440 -->
-                <div class="project-card project-card-edition2" style="border: 2px solid #ffd700; box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);"> 
+                <div class="project-card project-card-edition2" data-course="440" style="border: 2px solid #F634E6; box-shadow: 0 10px 25px rgba(246, 52, 230, 0.25);">
                     <img src="images/UNIPAY1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/UNIPAY2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/UNIPAY3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
-                    <div class="project-content"> 
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="🏆 أفضل مشروع - عال 440" data-en="🏆 Best Project - CSC 440">🏆 أفضل مشروع - عال 440</span>
-                        <span class="badge badge-magenta" data-ar="عال 440 – التفاعلية بين الإنسان والحاسب" data-en="CSC 440 - HCI">عال 440 – التفاعلية بين الإنسان والحاسب</span> 
-                        <h3 data-ar="UNIPAY 💰" data-en="UNIPAY 💰">UNIPAY 💰</h3> 
-                        <p data-ar="تصميم واجهة مستخدم لتطبيق يساعد طلاب الجامعة على إدارة المكافآت الشهرية عبر تتبع المصروفات وتحليل الفئات ومتابعة الاشتراكات." data-en="A UI application designed to help university students manage monthly allowances through expense tracking and subscription management.">تصميم واجهة مستخدم لتطبيق يساعد طلاب الجامعة على إدارة المكافآت الشهرية عبر تتبع المصروفات وتحليل الفئات ومتابعة الاشتراكات.</p> 
-                        <div class="team"> 
+                    <div class="project-content">
+                        <span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="🏆 أفضل مشروع - عال 440" data-en="🏆 Best Project - CSC 440">🏆 أفضل مشروع - عال 440</span>
+                        <span class="badge badge-magenta" data-ar="عال 440 – التفاعلية بين الإنسان والحاسب" data-en="CSC 440 - HCI">عال 440 – التفاعلية بين الإنسان والحاسب</span>
+                        <h3 data-ar="UNIPAY 💰" data-en="UNIPAY 💰">UNIPAY 💰</h3>
+                        <p data-ar="تصميم واجهة مستخدم لتطبيق يساعد طلاب الجامعة على إدارة المكافآت الشهرية عبر تتبع المصروفات وتحليل الفئات ومتابعة الاشتراكات." data-en="A UI application designed to help university students manage monthly allowances through expense tracking and subscription management.">تصميم واجهة مستخدم لتطبيق يساعد طلاب الجامعة على إدارة المكافآت الشهرية عبر تتبع المصروفات وتحليل الفئات ومتابعة الاشتراكات.</p>
+                        <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong>
-                            <span data-ar="عذوق السحيباني، ريما السمراني، ديمه العتيبي، أريام المطيري" data-en="Athoog Alsuhaibany, Reema Alsamrani, Dimah Alotaibi, Aryam AlMutairi">عذوق السحيباني، ريما السمراني، ديمه العتيبي، أريام المطيري</span> 
+                            <span data-ar="عذوق السحيباني، ريما السمراني، ديمه العتيبي، أريام المطيري" data-en="Athoog Alsuhaibany, Reema Alsamrani, Dimah Alotaibi, Aryam AlMutairi">عذوق السحيباني، ريما السمراني، ديمه العتيبي، أريام المطيري</span>
                         </div>
-                    </div> 
+                    </div>
                 </div>
-                
+
                 <!-- مشروع عال 220 -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="220">
                     <img src="images/2201.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/2202.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/2203.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -140,12 +188,12 @@
                         <p data-ar="مشروع يحاكي عمل وحدة الـمنطق الحسابي وتفاعلها مع الأوامر المنطقية داخل الحاسب، كما صاحب المشروع لعبة باستخدام جهاز الأردوينو تعتمد على حل مراحل عبر البوابات المنطقية لاكتشاف الرمز النهائي مع عرض النتائج على الشاشة." data-en="A project that simulates the functionality of the ALU and its interaction with logical operations inside a computer, including an Arduino-based game.">مشروع يحاكي عمل وحدة الـمنطق الحسابي وتفاعلها مع الأوامر المنطقية داخل الحاسب، كما صاحب المشروع لعبة باستخدام جهاز الأردوينو تعتمد على حل مراحل عبر البوابات المنطقية لاكتشاف الرمز النهائي مع عرض النتائج على الشاشة.</p>
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="جمانة الشنقيطي، سارة المفرّج" data-en="Jumanah Alshanqiti, Sarah Almufarrij">جمانة الشنقيطي، سارة المفرّج</span>
-                        </div> 
+                        </div>
                     </div>
                 </div>
 
                 <!-- مشروع عال 113 (مسار) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="113">
                     <img src="images/Masar1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Masar2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Masar3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -156,12 +204,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="غلا العتيبي، ريما الشويمان، نصرة الدحام" data-en="Ghala Alotaibi, Reema Al-Showiman, Nasrah Aldaham">غلا العتيبي، ريما الشويمان، نصرة الدحام</span>
                         </div>
-                        <a href="https://github.com/ghxfo/csc-113-project-1" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/ghxfo/csc-113-project-1" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 113 (فندق JLA) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="113">
                     <img src="images/JLA1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/JLA2.PNG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/JLA3.PNG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -172,14 +220,14 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="لليان حاتم، جنى أباحسين، العنود السياري" data-en="Lilyan Hatim, Jana Abahussain, Alanoud Alsayyari">لليان حاتم، جنى أباحسين، العنود السياري</span>
                         </div>
-                        <a href="https://github.com/Lily-270/Java-programs/blob/main/ProjectCSC113.zip" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/Lily-270/Java-programs/blob/main/ProjectCSC113.zip" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 113 (تتبع الألعاب) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="113">
                     <img src="images/GameSystem.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
-        
+
                     <div class="project-content">
                         <span class="badge badge-magenta" data-ar="عال 113 – برمجة حاسبات 2" data-en="CSC 113 - Computer Programming 2">عال 113 – برمجة حاسبات 2</span>
                         <h3 data-ar="نظام تتبع الألعاب 🎮" data-en="Game Tracker System 🎮">نظام تتبع الألعاب 🎮</h3>
@@ -187,12 +235,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="سارة المقرِّي، لين السدحان، العنود بن عساكر" data-en="Sarah AlMugarry, Leen Assadhan, Alanoud Alasaker">سارة المقرِّي، لين السدحان، العنود بن عساكر</span>
                         </div>
-                        <a href="https://github.com/SarahAlMugarry/GameTrackerSystem" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/SarahAlMugarry/GameTrackerSystem" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 113 (حجز الطيران) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="113">
                     <img src="images/Airline1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Airline2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Airline3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -207,7 +255,7 @@
                 </div>
 
                 <!-- مشروع عال 113 (إدارة النوادي) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="113">
                     <img src="images/Club1.jpg" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Club2.jpg" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Club3.jpg" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -222,7 +270,7 @@
                 </div>
 
                 <!-- مشروع عال 343 (شورك) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="343">
                     <img src="images/Shourk1.png" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Shourk2.png" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Shourk3.jpeg" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -234,12 +282,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="ليان العمري، سارة الغامدي، عائشة شادي أحمد، ليوئشة" data-en="Layan Alamry, Sarah Alghamdi, Aeysha Shady Ibrahim">ليان العمري، سارة الغامدي، عائشة شادي أحمد، ليوئشة</span>
                         </div>
-                        <a href="https://github.com/layanalamry/Shourak.git" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/layanalamry/Shourak.git" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 343 (سند) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="343">
                     <img src="images/Sanad1.png" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Sanad2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Sanad3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -252,13 +300,13 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="مرام الحسن، وصال النعماني، ريم العقيلي، حصه العوهلي، ريما التركي" data-en="Maram Alhassan, Wesal Alnoamani, Reem Alaqeely, Hessah Alohali, Reema Alturki">مرام الحسن، وصال النعماني، ريم العقيلي، حصه العوهلي، ريما التركي</span>
                         </div>
-                        <a href="https://github.com/hessah404/SANAD" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
-                        <a href="https://testflight.apple.com/join/FRbHqbyQ" target="_blank" class="btn btn-magenta" style="margin-top: 8px;" data-ar="تجربة التطبيق عبر TestFlight" data-en="Test on TestFlight">تجربة التطبيق عبر TestFlight</a>
+                        <a href="https://github.com/hessah404/SANAD" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://testflight.apple.com/join/FRbHqbyQ" target="_blank" class="btn" style="margin-top: 8px;" data-ar="تجربة التطبيق عبر TestFlight" data-en="Test on TestFlight">تجربة التطبيق عبر TestFlight</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 457 (اكتشف السعودية) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="457">
                     <img src="images/DiscoverSaudi1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/DiscoverSaudi2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
@@ -268,12 +316,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="هتون المبدل، يارا العنزي، رِهاف الفالح" data-en="Hatoon Almobadel, Yara Alanazi, Rehaf Alfaleh">هتون المبدل، يارا العنزي، رِهاف الفالح</span>
                         </div>
-                        <a href="https://github.com/hat892/CSC-453-s-project" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل على GitHub</a>
+                        <a href="https://github.com/hat892/CSC-453-s-project" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل على GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 440 (ثمّن) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="440">
                     <img src="images/Thammen1.PNG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Thammen2.PNG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Thammen3.JPG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -288,7 +336,7 @@
                 </div>
 
                 <!-- مشروع عال 440 (WeBudget) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="440">
                     <img src="images/WeBudget1.png" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/WeBudget2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/WeBudget3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -300,12 +348,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="شهد الدامغ، لينا العنيق، شهد الطليان، رنا الحمدان" data-en="Shahad Aldamegh, Leena Alonayq, Shahad Altulyan, Rana Alhamdan">شهد الدامغ، لينا العنيق، شهد الطليان، رنا الحمدان</span>
                         </div>
-                        <a href="https://www.figma.com/proto/cDyWx7t87IzY5zFgUe7O9j/Untitled" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في Figma" data-en="Details on Figma">التفاصيل في Figma</a>
+                        <a href="https://www.figma.com/proto/cDyWx7t87IzY5zFgUe7O9j/Untitled" target="_blank" class="btn" data-ar="التفاصيل في Figma" data-en="Details on Figma">التفاصيل في Figma</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 440 (كنزك) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="440">
                     <img src="images/Kanzik1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Kanzik2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
@@ -319,10 +367,10 @@
                 </div>
 
                 <!-- مشروع عال 429 (أمن تطبيقات الويب) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="429">
                     <img src="images/Security1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Security2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
-            
+
                     <div class="project-content">
                         <span class="badge badge-magenta" data-ar="عال 429 – أمن الحاسبات" data-en="CSC 429 - Computer Security">عال 429 – أمن الحاسبات</span>
                         <h3 data-ar="تطبيق الإجراءات الأمنية على تطبيقات الويب 🔒" data-en="Secure Web Application 🔒">تطبيق الإجراءات الأمنية على تطبيقات الويب 🔒</h3>
@@ -330,12 +378,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="هتون المبدل، رنيم السقاط، نورة السويلم، غيد الحسيني" data-en="Hatoon Almobadel, Raneem Alsaqat, Norah Alsuwailem, Gheed Alhoseine">هتون المبدل، رنيم السقاط، نورة السويلم، غيد الحسيني</span>
                         </div>
-                        <a href="https://github.com/hat892/Group-4-_CSC429_Project" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/hat892/Group-4-_CSC429_Project" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 440 (مُدرك) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="440">
                     <img src="images/Modrik1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Modrik2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Modrik3.JPG" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -346,12 +394,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="غيداء حمد الزيدان، لجين عماد الأبو عمر، ايمان امين قائد، المها أحمد العيبان" data-en="Ghaida Alzaidan, Lujain Emad Al-Abu Omar, Eman ameen, Almaha Alaiban">غيداء حمد الزيدان، لجين عماد الأبو عمر، ايمان امين قائد، المها أحمد العيبان</span>
                         </div>
-                        <a href="https://www.figma.com/design/769oAZwMAvina8bJJBcqjo/HCI-Mudrik?" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في Figma" data-en="Details on Figma">التفاصيل في Figma</a>
+                        <a href="https://www.figma.com/design/769oAZwMAvina8bJJBcqjo/HCI-Mudrik?" target="_blank" class="btn" data-ar="التفاصيل في Figma" data-en="Details on Figma">التفاصيل في Figma</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 479 (حرب الجداول) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="479">
                     <img src="images/jadawel1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/jadawel2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/jadawel3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -362,15 +410,15 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="عائشة ريكلي" data-en="Aicha Rikli">عائشة ريكلي</span>
                         </div>
-                        <a href="https://github.com/AichaRi/War-of-Schedules-and-the-Artificial-Parrot" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/AichaRi/War-of-Schedules-and-the-Artificial-Parrot" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 440 (مصروف) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="440">
                     <img src="images/Masroof1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Masroof2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
-        
+
                     <div class="project-content">
                         <span class="badge badge-magenta" data-ar="عال 440 – التفاعلية بين الإنسان والحاسب" data-en="CSC 440 - HCI">عال 440 – التفاعلية بين الإنسان والحاسب</span>
                         <h3 data-ar="مصروف 💸" data-en="Masroof 💸">مصروف 💸</h3>
@@ -378,12 +426,12 @@
                         <div class="team">
                             <strong data-ar="فريق العمل:" data-en="Participants:">فريق العمل:</strong> <span data-ar="سجى الزهراني، إيلاف البلالي، مرام ال خميس، رغد باسلم" data-en="Saja Alzahrani, Elaf Albelali, Maram Alkhamis, Raghad Baselm">سجى الزهراني، إيلاف البلالي، مرام ال خميس، رغد باسلم</span>
                         </div>
-                        <a href="https://github.com/SajaAlzahrani1/Masroof_HCI_Project/tree/main" target="_blank" class="btn btn-magenta" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
+                        <a href="https://github.com/SajaAlzahrani1/Masroof_HCI_Project/tree/main" target="_blank" class="btn" data-ar="التفاصيل في GitHub" data-en="Details on GitHub">التفاصيل في GitHub</a>
                     </div>
                 </div>
 
                 <!-- مشروع عال 440 (مساعد اتخاذ القرارات المالية الشخصية) -->
-                <div class="project-card project-card-edition2">
+                <div class="project-card project-card-edition2" data-course="440">
                     <img src="images/FDASS1.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/FDASS2.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/FDASS3.HEIC" alt="صورة المشروع" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -400,12 +448,65 @@
         </div>
     </section>
 
+    <!-- Organizing Team Section -->
+    <section class="edition-details" id="team">
+        <div class="container">
+            <h2 class="section-title" data-ar="فريق عمل معرض عالمات الحاسب" data-en="Computer Scientists Project Fair Team">
+                فريق عمل معرض عالمات الحاسب
+            </h2>
+
+            <div class="projects-grid">
+                <!-- Supervisor -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 data-ar="مشرفة المعرض" data-en="Supervisor">مشرفة المعرض</h3>
+                        <ul class="team-names">
+                            <li data-ar="د.أروى العواجي" data-en="Dr.Arwa Alawajy">د.أروى العواجي</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Leaders -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 data-ar="قادة المعرض" data-en="Leaders">قادة المعرض</h3>
+                        <ul class="team-names">
+                            <li data-ar="عائشة ريكلي" data-en="Aicha Rikili">عائشة ريكلي</li>
+                            <li data-ar="أمل السعدون" data-en="Amal Alsaadoun">أمل السعدون</li>
+                            <li data-ar="إيمان قائد" data-en="Eman Ameen">إيمان قائد</li>
+                            <li data-ar="شادن النعمان" data-en="Shaden Alnuman">شادن النعمان</li>
+                            <li data-ar="غيداء الزيدان" data-en="Ghaida Alzaidan">غيداء الزيدان</li>
+                            <li data-ar="لينا العنيق" data-en="Leena Alonayq">لينا العنيق</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Organizers -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 data-ar="فريق التنظيم" data-en="Organizers">فريق التنظيم</h3>
+                        <ul class="team-names">
+                            <li data-ar="جنى العامر" data-en="Jana Alamer">جنى العامر</li>
+                            <li data-ar="الجوهرة السلمان" data-en="Aljawharah Alsalman">الجوهرة السلمان</li>
+                            <li data-ar="نوف العواد" data-en="Nouf Alawwad">نوف العواد</li>
+                            <li data-ar="يارا الحموي" data-en="Yara Alhumoui">يارا الحموي</li>
+                            <li data-ar="فاطمة المهذل" data-en="Fatimah Almehthel">فاطمة المهذل</li>
+                            <li data-ar="نورة الحماد" data-en="Norah Alhammad">نورة الحماد</li>
+                            <li data-ar="دانة خلّاف" data-en="Danah Khallaf">دانة خلّاف</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
     <footer>
         <div class="container">
             <p><span data-ar="جميع الحقوق محفوظة &copy; " data-en="All rights reserved &copy; ">جميع الحقوق محفوظة &copy; </span><span id="year"></span> | <span data-ar="معرض العالمات - جامعة الملك سعود" data-en="Computer Scientists Fair - KSU">معرض العالمات - جامعة الملك سعود</span></p>
             <a href="https://www.linkedin.com/company/ksu-cs-fair-maarad-aalimat-alhasib" target="_blank" class="linkedin-link linkedin-link-edition2" data-ar="تابعونا على LinkedIn" data-en="Follow us on LinkedIn">تابعونا على LinkedIn</a>
             <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;" data-ar="صُنع بحب لدعم إبداعاتكم 💙 — فريق معرض عالمات الحاسب&nbsp;👩🏻‍💻&rlm;" data-en="Made with love to support your creativity 💙 — Computer Scientists Fair Team 👩🏻‍💻">صُنع بحب لدعم إبداعاتكم 💙 — فريق معرض عالمات الحاسب&nbsp;👩🏻‍💻&rlm;</p>
-        </div> 
+        </div>
     </footer>
 
     <script src="script.js"></script>
