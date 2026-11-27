@@ -4,16 +4,10 @@
    2. Base
    3. Header + dropdown
    4. Hero
-   5. Edition page: stats, courses, projects, buttons
+   5. Edition page: stats, filter, projects, buttons
    6. Footer
    7. Landing page (pixel / arcade look)
-   8. Responsive
-
-   How theming works:
-   - Light colors live in :root, dark colors in [data-theme="dark"].
-   - Every rule below uses var(--...) only, so there are no
-     separate "dark" or "light" versions of rules anywhere else.
-   - To change a color in one mode, change its token in section 1.
+   8. Responsive breakpoints
    ========================================================= */
 
 
@@ -27,35 +21,35 @@
 
     /* accent: violet in light mode, cyan in dark mode */
     --secondary-color: #5A2AD6;
-    --timer-color:#5A2AD6;
+    --timer-color: #5A2AD6;
     --secondary-rgb: 90, 42, 214;
 
     /* page + surfaces */
-    --bg-color: #FAF7FF;        /* page background */
-    --section-bg: #FFFFFF;      /* edition details band */
-    --card-bg: #FFFFFF;         /* cards, stat boxes, dropdown */
-    --row-bg: #F7F2FF;          /* course rows */
-    --hover-bg: #EDE5FF;        /* hovered dropdown item */
-    --chip-bg: #EDE5FF;         /* course code chip */
+    --bg-color: #FAF7FF;
+    --section-bg: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --row-bg: #F7F2FF;
+    --hover-bg: #EDE5FF;
+    --chip-bg: #EDE5FF;
     --border-color: #E4D9FF;
     --shadow: rgba(90, 42, 214, 0.10);
 
     /* text */
-    --text-color: #1E0F55;      /* body text */
-    --heading-color: #2D147C;   /* card headings, stat text */
-    --title-color: #2D147C;     /* section titles, project titles, chips */
-    --glow: none;               /* text glow on headings / hovered links */
+    --text-color: #1E0F55;
+    --heading-color: #2D147C;
+    --title-color: #2D147C;
+    --glow: none;
 
     /* header + footer */
     --header-bg: #FFFFFF;
     --footer-bg: #EFE6FF;
-    --chrome-text: #2D147C;     /* header links + footer text */
+    --chrome-text: #2D147C;
 
     /* hero */
     --hero-bg: linear-gradient(135deg, #F3EBFF 0%, #DCCBFF 100%);
     --hero-text: #2D147C;
     --hero-title: #2D147C;
-    --hero-overlay: rgba(243, 235, 255, 0.86);   /* veil over an edition photo */
+    --hero-overlay: rgba(243, 235, 255, 0.86);
 
     /* buttons */
     --btn-bg: #2D147C;
@@ -65,22 +59,22 @@
 
     /* landing page: pixel / arcade look */
     --px: 'Press Start 2P', 'Courier New', ui-monospace, monospace;
-    --gold-rgb: 90, 42, 214;                 /* clock labels + calendar button */
+    --gold-rgb: 90, 42, 214;
     --gold: rgb(var(--gold-rgb));
-    --ledge: #3A2195;                        /* bottom edge of pixel buttons */
+    --ledge: #3A2195;
     --px-btn-text: #FFFFFF;
     --px-shadow: 3px 3px 0 #BA94FF, 0 0 16px rgba(var(--secondary-rgb), 0.35);
-    --pixel-drop: rgba(90, 42, 214, 0.2);    /* hard shadow under cards / numbers */
+    --pixel-drop: rgba(90, 42, 214, 0.2);
     --sky: radial-gradient(ellipse at 50% 15%, #FFFFFF 0%, #EADFFF 75%);
     --scanline: rgba(90, 42, 214, 0.05);
-    --star-1: 90, 42, 214;                   /* star colors as r, g, b */
+    --star-1: 90, 42, 214;
     --star-2: 246, 52, 230;
 }
 
 [data-theme="dark"] {
     --secondary-color: #45C7ED;
     --secondary-rgb: 69, 199, 237;
-    --timer-color:#afffda;
+    --timer-color: #afffda;
 
     --bg-color: #170A45;
     --section-bg: #170A45;
@@ -96,7 +90,6 @@
     --title-color: #45C7ED;
     --glow: 0 0 15px rgba(69, 199, 237, 0.3);
 
-    /* darkest colors on the page: header + footer */
     --header-bg: #0F0630;
     --footer-bg: #0F0630;
     --chrome-text: #FFFFFF;
@@ -126,24 +119,38 @@
 /* =========================================================
    2. BASE
    ========================================================= */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Tajawal', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     line-height: 1.6;
+    overflow-x: clip;
+    min-width: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 .container {
-    width: 90%;
-    max-width: 1200px;
+    width: min(92%, 1200px);
     margin: 0 auto;
+    min-width: 0;
 }
 
 
@@ -161,48 +168,51 @@ header {
 }
 
 header .container {
-    width: 95%;
-    max-width: none;
-    margin: 0;
+    width: min(95%, 1440px);
+    margin: 0 auto;
+    padding-block: 8px;
 }
 
 .header-content {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
 }
 
 .logo {
-    width: 180px;
-    height: 100px;          /* lock height so all 4 files take the exact same header height */
-    object-fit: contain;   /* scales each logo to fit inside 160×60 without cropping or stretching */
+    width: clamp(110px, 16vw, 180px);
+    height: clamp(56px, 8vw, 84px);
+    object-fit: contain;
     object-position: center;
-    display: block;        /* removes baseline inline-image gap */
+    display: block;
 }
 
-/*.logo-edition2 {
-    max-height: 55px;
-    width: auto;
-}*/
-
 nav {
-    flex: 1;
+    flex: 1 1 260px;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
 }
 
 nav a {
     text-decoration: none;
     color: var(--chrome-text);
     font-weight: 700;
+    font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+    white-space: nowrap;
     transition: color 0.3s, text-shadow 0.3s;
 }
 
@@ -211,13 +221,13 @@ nav a:hover {
     text-shadow: var(--glow);
 }
 
-/* language + theme buttons; the divider works in both RTL and LTR */
 .nav-controls {
     display: flex;
-    gap: 15px;
+    gap: 12px;
     align-items: center;
-    padding-inline-start: 15px;
+    padding-inline-start: 14px;
     border-inline-start: 2px solid var(--border-color);
+    flex-shrink: 0;
 }
 
 .nav-controls.no-divider {
@@ -226,18 +236,22 @@ nav a:hover {
 
 .icon-btn {
     background: none;
-    border: none;
-    font-size: 1.3rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 1rem;
+    font-weight: 700;
     cursor: pointer;
     color: var(--heading-color);
-    transition: transform 0.3s ease, text-shadow 0.3s ease;
-    display: flex;
+    transition: transform 0.2s ease, text-shadow 0.2s ease, background-color 0.2s ease;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 
 .icon-btn:hover {
-    transform: scale(1.2);
+    transform: translateY(-1px);
+    background-color: var(--hover-bg);
     text-shadow: var(--glow);
 }
 
@@ -251,7 +265,7 @@ nav ul li.dropdown {
     position: absolute;
     top: 100%;
     inset-inline-start: 0;
-    min-width: 170px;
+    min-width: 175px;
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 8px;
@@ -290,28 +304,34 @@ nav ul li.dropdown {
     background: var(--hero-bg);
     color: var(--hero-text);
     text-align: center;
-    padding: 40px 0;
+    padding: clamp(32px, 5vw, 56px) 0;
     border-bottom: 3px solid var(--secondary-color);
     position: relative;
 }
 
 .hero h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
+    font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+    line-height: 1.25;
+    margin-bottom: 16px;
     color: var(--hero-title);
     text-shadow: var(--glow);
+    overflow-wrap: anywhere;
 }
 
 .hero p {
-    font-size: 1.2rem;
+    font-size: clamp(0.98rem, 1.5vw, 1.2rem);
     max-width: 800px;
-    margin: 0 auto;
-    opacity: 0.9;
+    margin: 0 auto 12px;
+    opacity: 0.92;
 }
 
-/* edition page header: crumb, 01/02 numeral, title, date, stats */
+.hero p:last-child {
+    margin-bottom: 0;
+}
+
+/* edition page header */
 .edition-hero {
-    padding: 50px 0 60px;
+    padding: clamp(32px, 5vw, 56px) 0 clamp(38px, 6vw, 64px);
 }
 
 .edition-hero.has-photo {
@@ -320,36 +340,17 @@ nav ul li.dropdown {
         var(--hero-img) center / cover no-repeat;
 }
 
-.edition-crumb {
-    font-size: 0.95rem;
-    margin: 0 auto 28px;
-    opacity: 0.75;
-}
-
-.edition-crumb a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px dashed currentColor;
-}
-
-.edition-crumb a:hover {
-    color: var(--secondary-color);
-}
-
-.edition-crumb span[aria-hidden] {
-    margin: 0 6px;
-}
-
 .edition-heading {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
-    margin-bottom: 44px;
+    gap: 20px;
+    margin-bottom: 36px;
 }
 
 .edition-heading > div {
     text-align: start;
+    min-width: 0;
 }
 
 .hero .edition-heading h1 {
@@ -358,128 +359,140 @@ nav ul li.dropdown {
 
 .edition-hero-num {
     font-family: var(--px);
-    font-size: 3rem;
+    font-size: clamp(1.85rem, 4.5vw, 3rem);
     line-height: 1;
+    flex-shrink: 0;
     direction: ltr;
+    unicode-bidi: isolate;
     color: var(--secondary-color);
     text-shadow: 4px 4px 0 var(--pixel-drop), var(--glow);
 }
 
 .hero .edition-date {
-    font-size: 1.1rem;
+    font-size: clamp(0.92rem, 1.5vw, 1.1rem);
     font-weight: 500;
     margin: 0;
-    opacity: 0.8;
+    opacity: 0.85;
 }
 
 .edition-hero .stats-container {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 230px));   /* 4 equal tiles */
-    justify-content: center;
-    margin-bottom: 0;
-    gap: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 980px;
+    margin: 0 auto;
+    gap: clamp(12px, 2vw, 24px);
 }
 
 .edition-hero .stat-box {
     min-width: 0;
-    padding: 22px 16px;
+    width: 100%;
+    padding: clamp(16px, 2.4vw, 24px) clamp(10px, 1.6vw, 18px);
 }
 
 .section-title {
     text-align: center;
     color: var(--title-color);
-    margin-bottom: 40px;
-    font-size: 2rem;
+    margin-bottom: clamp(24px, 4vw, 40px);
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    line-height: 1.3;
 }
 
 
 /* =========================================================
-   5. EDITION PAGES: stats, courses, projects, buttons
+   5. EDITION PAGES: stats, filter, projects, buttons
    ========================================================= */
 .edition-details {
-    padding: 60px 0;
+    padding: clamp(40px, 6vw, 64px) 0;
     background-color: var(--section-bg);
     transition: background-color 0.3s;
 }
 
-/* stats */
 .stats-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-bottom: 50px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
 }
 
 .stat-box {
     background: var(--card-bg);
     color: var(--heading-color);
-    padding: 25px 40px;
+    padding: 22px 18px;
     border-radius: 15px;
     text-align: center;
-    min-width: 220px;
+    min-width: 0;
     border: 1px solid var(--border-color);
     border-bottom: 4px solid var(--secondary-color);
     box-shadow: 0 10px 20px var(--shadow);
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .stat-box:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(var(--secondary-rgb), 0.2);
 }
 
 .stat-box h3 {
-    font-size: 3rem;
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    line-height: 1.15;
     color: var(--secondary-color);
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     text-shadow: var(--glow);
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 .stat-box p {
-    font-size: 1.2rem;
-    font-weight: bold;
+    font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+    line-height: 1.35;
+    font-weight: 700;
     margin: 0;
+    overflow-wrap: break-word;
 }
 
-/* courses tile in the header: links down to the course filter */
 a.stat-link {
     display: block;
     text-decoration: none;
     cursor: pointer;
 }
 
-/* course filter above the projects grid */
+/* course filter chips */
 .course-filter {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    max-width: 1000px;
-    margin: -10px auto 40px;
+    max-width: 1060px;
+    margin: 0 auto 36px;
 }
 
 .filter-chip {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 0;
-    padding-inline-end: 6px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 8px;
+    padding: 4px 10px 4px 4px;
     background: var(--card-bg);
     color: var(--heading-color);
     border: 1px solid var(--border-color);
-    border-radius: 999px;
-    overflow: hidden;
+    border-radius: 20px;
     font: inherit;
-    font-size: 0.95rem;
+    font-size: clamp(0.82rem, 1.1vw, 0.94rem);
     font-weight: 500;
+    text-align: start;
     cursor: pointer;
     box-shadow: 0 2px 6px var(--shadow);
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
+.filter-chip > span:not(.course-code):not(.chip-count) {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
 .filter-chip > span:first-child:not(.course-code) {
-    padding-inline-start: 16px;   /* the "All" chip has no code part */
+    padding-inline-start: 10px;
 }
 
 .filter-chip:hover {
@@ -498,13 +511,13 @@ a.stat-link {
 }
 
 .course-code {
-    align-self: stretch;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     background-color: var(--chip-bg);
     color: var(--title-color);
-    padding: 8px 14px;
-    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -514,15 +527,15 @@ a.stat-link {
 }
 
 .chip-count {
-    min-width: 26px;
-    margin: 6px 0;
+    min-width: 24px;
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--chip-bg);
     color: var(--title-color);
-    font-size: 0.85rem;
-    font-weight: bold;
+    font-size: 0.82rem;
+    font-weight: 700;
     text-align: center;
+    margin-inline-start: auto;
 }
 
 .filter-chip.is-active .chip-count {
@@ -536,65 +549,90 @@ a.stat-link {
 
 /* projects */
 .projects-section {
-    padding: 60px 0;
+    padding: clamp(40px, 6vw, 64px) 0;
 }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: clamp(18px, 2.5vw, 28px);
+    align-items: start;
 }
 
 .project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 5px 15px var(--shadow);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--secondary-color);
     box-shadow: 0 10px 25px rgba(var(--secondary-rgb), 0.2);
 }
 
+/* Make project images fit cleanly without tall stacked walls */
+.project-card > img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* If a card has multiple images, show the primary one cleanly on the card */
+.project-card > img ~ img {
+    display: none;
+}
+
 .project-content {
-    padding: 25px;
+    padding: clamp(18px, 2.4vw, 24px);
+    min-width: 0;
 }
 
 .project-card h3 {
     color: var(--title-color);
-    margin-bottom: 15px;
+    font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+    line-height: 1.35;
+    margin-bottom: 12px;
+    overflow-wrap: break-word;
 }
 
 .project-card p {
-    font-size: 0.95rem;
-    opacity: 0.85;
-    margin-bottom: 20px;
-    min-height: 80px;
+    font-size: 0.94rem;
+    opacity: 0.88;
+    margin-bottom: 18px;
+    overflow-wrap: break-word;
 }
 
 .badge {
     background-color: rgba(var(--secondary-rgb), 0.12);
     color: var(--title-color);
     border: 1px solid rgba(var(--secondary-rgb), 0.3);
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: bold;
+    font-size: 0.78rem;
+    font-weight: 700;
     display: inline-block;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
+    margin-inline-end: 4px;
+    max-width: 100%;
 }
 
 .team {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     background-color: var(--bg-color);
-    padding: 10px;
+    padding: 10px 12px;
     border-radius: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     border-inline-start: 3px solid var(--secondary-color);
+    overflow-wrap: break-word;
 }
 
 .team-names {
@@ -613,17 +651,18 @@ a.stat-link {
     border-bottom: none;
 }
 
-/* button */
 .btn {
     display: inline-block;
-    padding: 10px 20px;
+    padding: 10px 18px;
     background-color: var(--btn-bg);
     color: var(--btn-text);
     text-decoration: none;
     border-radius: 6px;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 0.9rem;
     text-align: center;
-    transition: all 0.3s;
+    max-width: 100%;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .btn:hover {
@@ -640,23 +679,28 @@ footer {
     background-color: var(--footer-bg);
     color: var(--chrome-text);
     text-align: center;
-    padding: 30px 0;
+    padding: 28px 0;
     margin-top: 40px;
     border-top: 2px solid var(--secondary-color);
 }
 
+footer p {
+    overflow-wrap: break-word;
+}
+
 .footer-credit {
-    margin-top: 15px;
+    margin-top: 12px;
     font-size: 0.9rem;
-    opacity: 0.8;
+    opacity: 0.85;
 }
 
 .linkedin-link {
     color: var(--secondary-color);
     text-decoration: none;
-    display: block;
+    display: inline-block;
     margin-top: 10px;
-    font-weight: bold;
+    font-size: 1.3rem;
+    font-weight: 700;
     transition: text-shadow 0.3s;
 }
 
@@ -667,13 +711,10 @@ footer {
 
 /* =========================================================
    7. LANDING PAGE (body.welcome-page): pixel / arcade look
-   Scoped to .welcome-page so the edition pages are untouched.
    ========================================================= */
-
-/* hero: night sky (light mode: pale sky) + faint scanlines */
 .welcome-page .portal-hero {
     overflow: hidden;
-    padding-bottom: 40px;
+    padding-bottom: 44px;
     background:
         radial-gradient(1.5px 1.5px at 12% 22%, rgba(var(--star-1), .6), transparent),
         radial-gradient(1px 1px at 33% 68%, rgba(var(--star-1), .45), transparent),
@@ -704,23 +745,22 @@ footer {
 }
 
 .welcome-page .section-title {
-    margin-top: 60px;
+    margin-top: 48px;
     color: var(--hero-text);
 }
 
-/* pixel countdown clock */
 .px-clock-wrap {
     margin: 0 auto;
     max-width: 700px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
 }
 
 .px-clock-title {
     color: var(--gold);
-    font-size: 1.05rem;
+    font-size: clamp(0.92rem, 1.5vw, 1.08rem);
     font-weight: 700;
     text-align: center;
     margin: 0;
@@ -732,6 +772,7 @@ footer {
     justify-content: center;
     gap: clamp(4px, 1.6vw, 14px);
     direction: ltr;
+    unicode-bidi: isolate;
 }
 
 .px-unit {
@@ -744,7 +785,7 @@ footer {
 .px-sep {
     font-family: var(--px);
     font-weight: 400;
-    font-size: clamp(1.4rem, 6.4vw, 3rem);
+    font-size: clamp(1.2rem, 5.5vw, 3rem);
     line-height: 1.1;
 }
 
@@ -759,14 +800,13 @@ footer {
 }
 
 .px-unit p {
-    margin: 10px 0 0;
-    font-size: clamp(.72rem, 2.4vw, .95rem);
+    margin: 8px 0 0;
+    font-size: clamp(.7rem, 2.2vw, .95rem);
     font-weight: 700;
     color: var(--gold);
     opacity: .85;
 }
 
-/* magenta is reserved for highlights: the clock colons */
 .px-sep {
     color: var(--accent-magenta);
     text-shadow: 0 0 10px rgba(246, 52, 230, 0.5);
@@ -782,21 +822,21 @@ footer {
     50% { opacity: .15; }
 }
 
-/* arcade buttons: notched corners, solid ledge, press-down */
 .px-btn,
 .welcome-page .portal-btn {
     --c: var(--secondary-color);
     position: relative;
     display: inline-block;
+    max-width: 100%;
     margin: 4px;
     border: 0;
     border-radius: 0;
     background: var(--c);
     color: var(--px-btn-text);
     font-weight: 800;
-    font-size: 1rem;
-    line-height: 1.3;
-    padding: 14px 20px;
+    font-size: clamp(0.88rem, 1.2vw, 1rem);
+    line-height: 1.35;
+    padding: 12px 18px;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -822,7 +862,6 @@ footer {
     outline-offset: 6px;
 }
 
-/* outlined variant: "add to calendar" */
 .px-btn-cal {
     --c: var(--gold);
     background: rgba(var(--gold-rgb), .06);
@@ -841,7 +880,6 @@ footer {
     box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c);
 }
 
-/* action buttons row (register + calendar) */
 .px-actions {
     display: flex;
     flex-wrap: wrap;
@@ -849,15 +887,15 @@ footer {
     justify-content: center;
     gap: 14px;
     margin-top: 4px;
+    max-width: 100%;
 }
 
-/* primary registration button (magenta arcade accent) */
 .px-btn-reg {
     --c: var(--accent-magenta);
     --ledge: #9E1492;
     color: #FFFFFF;
     font-size: .92rem;
-    padding: 10px 18px;
+    padding: 10px 16px;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
@@ -880,7 +918,7 @@ footer {
 
 .reg-timer .px-unit span,
 .reg-timer .px-sep {
-    font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+    font-size: clamp(0.8rem, 2.2vw, 1.15rem);
     text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.28);
 }
 
@@ -895,38 +933,22 @@ footer {
 
 .reg-timer .px-unit p {
     margin: 3px 0 0;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: #FFFFFF;
     opacity: 0.92;
 }
 
-/* "pick an edition" label (if used) */
-.welcome-page .pick-label {
-    margin-top: 48px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--hero-text);
-}
-
-.welcome-page .pick-label::before {
-    content: '▼ ';
-    color: var(--gold);
-    font-size: .8em;
-}
-
-/* edition cards: arcade panels with a pixel border */
 .edition-selection-grid {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px));
     justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
+    gap: 28px;
 }
 
 .welcome-page .edition-card {
     --ec: var(--secondary-color);
-    width: min(340px, 92vw);
-    margin: 6px;
-    padding: 36px 26px 30px;
+    width: 100%;
+    padding: 32px 22px 28px;
     background: var(--card-bg);
     color: var(--text-color);
     text-decoration: none;
@@ -948,30 +970,28 @@ footer {
 }
 
 .welcome-page .edition-card h2 {
-    font-size: 1.45rem;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
     margin-bottom: 12px;
     color: var(--heading-color);
 }
 
-/* big pixel edition number */
 .welcome-page .edition-num {
     font-family: var(--px);
-    font-size: 2.6rem;
+    font-size: clamp(2rem, 5vw, 2.6rem);
     line-height: 1;
     letter-spacing: .06em;
     direction: ltr;
+    unicode-bidi: isolate;
     color: var(--ec);
     margin-bottom: 16px;
     text-shadow: 4px 4px 0 var(--pixel-drop), 0 0 16px var(--ec);
 }
 
-/* buttons line up at the bottom of both cards */
 .welcome-page .portal-btn {
     width: calc(100% - 8px);
-    margin: auto 4px 4px;
+    margin: 16px 4px 4px;
 }
 
-/* a tiny dino running along the bottom edge of the hero */
 .welcome-page .portal-hero > .px-runner {
     position: absolute;
     left: 0;
@@ -999,51 +1019,85 @@ footer {
 @keyframes px-step { 0% { background-position: -927px -1px; } 50% { background-position: -971px -1px; } }
 
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .px-sep, .px-unit span.flip, .px-runner::before { animation: none; }
     .px-runner::before { left: 8%; }
 }
 
 
 /* =========================================================
-   8. RESPONSIVE
+   8. RESPONSIVE BREAKPOINTS
    ========================================================= */
-   @media (max-width: 768px) {
-       .header-content,
-       nav {
-           flex-direction: row;
-           align-items: center;
-           justify-content: space-between;
-           gap: 10px;
-       }
+@media (max-width: 768px) {
+    .header-content {
+        gap: 10px 14px;
+    }
 
-       .logo {
-               width: 110px;
-               height: 42px;
-           }
+    nav {
+        gap: 10px 14px;
+    }
 
-       nav ul {
-           gap: 10px;
-           font-size: 0.85rem;
-       }
+    nav ul {
+        gap: 8px 14px;
+    }
 
-       nav a {
-           white-space: nowrap;
-       }
+    .nav-controls {
+        padding-inline-start: 10px;
+        gap: 8px;
+    }
 
-       .nav-controls {
-           padding-inline-start: 8px;
-           padding-top: 0;
-           gap: 8px;
-           border-inline-start: 1px solid var(--border-color);
-           border-top: 0;
-       }
+    .edition-heading {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
 
-       .icon-btn {
-           font-size: 1rem;
-       }
-   }
-@media (max-width: 480px) {
-    .welcome-page .portal-hero {
-        padding-top: 56px;
+    .edition-heading > div {
+        text-align: center;
+    }
+
+    .edition-hero .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .edition-hero .stat-box {
+        padding: 14px 8px;
+    }
+
+    .edition-hero .stat-box h3 {
+        font-size: 1.5rem;
+    }
+
+    .edition-hero .stat-box p {
+        font-size: 0.8rem;
+    }
+
+    .course-filter {
+        gap: 8px;
+    }
+
+    .filter-chip {
+        width: 100%;
+        border-radius: 12px;
+        padding: 6px 10px 6px 6px;
+    }
+}
+
+@media (max-width: 420px) {
+    .header-content {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-basis: 100%;
+    }
+
+    .nav-controls {
+        border-inline-start: 0;
+        padding-inline-start: 0;
     }
 }
