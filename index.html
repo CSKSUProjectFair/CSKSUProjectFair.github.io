@@ -15,12 +15,12 @@
         <div class="container header-content">
             <a href="index.html">
                             <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" data-logo-light="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png"
-                                data-logo-dark="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/logo-new-dark.png" alt="شعار معرض العالمات" class="logo">
+                                data-logo-dark="assets/logo-new-dark.png" alt="شعار معرض العالمات" class="logo">
                          </a>
             <nav>
                 <ul>
                     <li><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
-                    <!--<li><a href="#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>-->
+                    <li><a href="#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>
 
                     <li class="dropdown">
                         <a href="#editions" id="editionsDropdownToggle" data-ar="نسخ المعرض ▾" data-en="Fair Editions ▾">نسخ المعرض ▾</a>
@@ -67,21 +67,7 @@
                         <i class="px-sep" aria-hidden="true">;</i>
                         <div class="px-unit"><span id="seconds">00</span><p data-ar="ثانية" data-en="Seconds">ثانية</p></div>
                     </div>
-                    <div class="px-actions">
-                        <a href="https://forms.gle/FxFVnRWK3uAJamPQ6" target="_blank" rel="noopener noreferrer" id="register-btn" class="px-btn px-btn-reg">
-                            <span class="reg-label" data-ar="👩🏻‍💻 عالمة؟ الحقي على التسجيل قبل أن يقفل" data-en="👩🏻‍💻 Student presenter? Register before it closes">👩🏻‍💻 عالمة؟ الحقي على التسجيل قبل أن يقفل</span>
-                            <span id="reg-timer" class="reg-timer px-clock" aria-live="polite">
-                                <div class="px-unit"><span id="reg-days">00</span><p data-ar="يوم" data-en="Days">يوم</p></div>
-                                <i class="px-sep" aria-hidden="true">:</i>
-                                <div class="px-unit"><span id="reg-hours">00</span><p data-ar="ساعة" data-en="Hours">ساعة</p></div>
-                                <i class="px-sep" aria-hidden="true">:</i>
-                                <div class="px-unit"><span id="reg-minutes">00</span><p data-ar="دقيقة" data-en="Minutes">دقيقة</p></div>
-                                <i class="px-sep" aria-hidden="true">:</i>
-                                <div class="px-unit"><span id="reg-seconds">00</span><p data-ar="ثانية" data-en="Seconds">ثانية</p></div>
-                            </span>
-                        </a>
-                        <button type="button" id="add-to-cal" class="px-btn px-btn-cal" data-ar="📅 أضيفوا الموعد إلى التقويم" data-en="📅 Add to calendar">📅 أضيفوا الموعد إلى التقويم</button>
-                    </div>
+                    <button type="button" id="add-to-cal" class="px-btn px-btn-cal" data-ar="📅 أضيفوا الموعد إلى التقويم" data-en="📅 Add to calendar">📅 أضيفوا الموعد إلى التقويم</button>
                 </div>
 
                 <h2 class="section-title" style="margin-top: 60px;" data-ar="اختر نسخة المعرض للتصفح" data-en="Select an edition to explore">اختر نسخة المعرض للتصفح</h2>
@@ -103,33 +89,33 @@
         </section>
 
         <footer>
-            <div class="container">
-                <p>
-                    <span data-ar="جميع الحقوق محفوظة &copy; "
-                          data-en="All rights reserved &copy; ">
-                        جميع الحقوق محفوظة &copy;
-                    </span>
-                    <span id="year"></span> |
-                    <span data-ar="معرض عالمات الحاسب - جامعة الملك سعود"
-                          data-en="Computer Scientists Fair - KSU">
-                        معرض عالمات الحاسب - جامعة الملك سعود
-                    </span>
-                </p>
+          <div class="container">
+            <p class="site-footer__copyright">
+              <span data-ar="جميع الحقوق محفوظة &copy;" data-en="All rights reserved &copy;">جميع الحقوق محفوظة &copy;</span>
+              <span id="year"></span> |
+              <span data-ar="معرض عالمات الحاسب - جامعة الملك سعود" data-en="Computer Scientists Fair - KSU">معرض عالمات الحاسب - جامعة الملك سعود</span>
+            </p>
 
-                <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;"
-                   data-ar="صُنع بحب لدعم إبداعاتكن 🩷 — فريق معرض عالمات الحاسب"
-                   data-en="Made with love to support your creativity 🩷 — Computer Scientists Fair Team">
-                    صُنع بحب لدعم إبداعاتكن 🩷 — فريق معرض عالمات الحاسب
-                </p>
+            <p class="site-footer__message" data-ar="صُنع بحب لدعم إبداعاتكن 🩷 — فريق معرض عالمات الحاسب&nbsp;👩🏻‍💻&rlm;" data-en="Made with love to support your creativity 🩷 — Computer Scientists Fair Team 👩🏻‍💻">صُنع بحب لدعم إبداعاتكن 🩷 — فريق معرض عالمات الحاسب</p>
 
-                <a href="https://www.linkedin.com/company/ksu-cs-fair-maarad-aalimat-alhasib"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="linkedin-link"
-                   aria-label="Visit us on LinkedIn">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-            </div>
+            <a class="linkedin-link" href="https://www.linkedin.com/company/ksu-cs-fair-maarad-aalimat-alhasib" target="_blank" rel="noopener noreferrer" aria-label="Visit us on LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+              </svg>
+            </a>
+          </div>
         </footer>
+
+        <script>
+          document.getElementById("year").textContent = new Date().getFullYear();
+        </script>
+
+        <script>
+          document.getElementById("year").textContent = new Date().getFullYear();
+        </script>
+
+
+    <script src="script.js"></script>
+    <script src="intro.js"></script> <!-- 3rd-edition intro: remove after the campaign -->
 </body>
 </html>
