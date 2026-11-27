@@ -6,20 +6,27 @@
     <title data-ar="معرض العالمات - النسخة الأولى | KSU" data-en="Computer Scientists Fair - 1st Edition | KSU">معرض العالمات - النسخة الأولى | KSU</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> <!-- pixel 01 / 02 numeral -->
 </head>
 <body>
 
     <header>
         <div class="container header-content">
              <a href="index.html">
-                <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/2.png" alt="شعار معرض العالمات" class="logo">
+                <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/2.png" data-logo-light="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/2.png" data-logo-dark="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/logo-old-dark.png" alt="شعار معرض العالمات" class="logo">
              </a>
             <nav>
                 <ul>
                     <li><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
-                    <li><a href="#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>
-                    <li><a href="#stats" data-ar="الأرقام والمقررات" data-en="Stats & Courses">الأرقام والمقررات</a></li>
-                    <li><a href="#projects" data-ar="المشاريع المشاركة" data-en="Projects">المشاريع المشاركة</a></li>
+                    <!--<li><a href="index.html#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>-->
+                    <li class="dropdown">
+                        <a href="#editions" id="editionsDropdownToggle" data-ar="نسخ المعرض ▾" data-en="Fair Editions ▾">نسخ المعرض ▾</a>
+                        <ul class="dropdown-menu" id="editionsDropdownMenu">
+                            <li><a href="edition1.html" data-ar="النسخة الأولى" data-en="1st Edition">النسخة الأولى</a></li>
+                            <li><a href="edition2.html" data-ar="النسخة الثانية" data-en="2nd Edition">النسخة الثانية</a></li>
+                        </ul>
+                    </li>
+                    <!--<li><a href="#projects" data-ar="المشاريع المشاركة" data-en="Projects">المشاريع المشاركة</a></li>-->
                 </ul>
                 <div class="nav-controls">
                     <button id="lang-toggle" class="icon-btn">EN</button>
@@ -29,24 +36,32 @@
         </div>
     </header>
 
-    <section class="hero" id="about">
+    <section class="hero edition-hero" id="top">
+        <!-- To add a photo behind this header: add class="has-photo" and
+             style="--hero-img: url('images/YOUR-PHOTO.jpeg')" to this <section>. -->
         <div class="container">
-            <h1 data-ar="النسخة الأولى من معرض العالمات 🌟" data-en="The 1st Edition of Computer Scientists Fair 🌟">النسخة الأولى من معرض العالمات 🌟</h1>
-            <p data-ar='إيماناً بأهمية تحويل المخرجات التعليمية إلى أثر ملموس، وبحمد الله تعالى وتوفيقه، أطلقت طالبات قسم علوم الحاسب بجامعة الملك سعود مبادرة "معرض عالمات الحاسب"، وهو حدث فصلي تُستعرض فيه مشاريع مقررات القسم.' data-en="Believing in the importance of translating educational outcomes into tangible impact, female students from the Computer Science Department at KSU launched the 'Computer Scientists Fair', a semesterly event showcasing course projects.">إيماناً بأهمية تحويل المخرجات التعليمية إلى أثر ملموس، وبحمد الله تعالى وتوفيقه، أطلقت طالبات قسم علوم الحاسب بجامعة الملك سعود مبادرة "معرض عالمات الحاسب"، وهو حدث فصلي تُستعرض فيه مشاريع مقررات القسم.</p>
-            <p style="margin-top: 15px; font-weight: 500;" data-ar="يهدف المعرض ليكون فرصة علمية ومعرفية تظهر أبرز إسهامات طالبات القسم من مختلف المستويات، ويسهم بتطوير مهاراتهن الاجتماعية والتقديمية." data-en="The fair serves as a scientific and cognitive platform to highlight the outstanding contributions of students across different levels, fostering their social and presentation skills.">يهدف المعرض ليكون فرصة علمية ومعرفية تظهر أبرز إسهامات طالبات القسم من مختلف المستويات، ويسهم بتطوير مهاراتهن الاجتماعية والتقديمية.</p>
-        </div>
-    </section>
-
-    <section class="edition-details" id="stats">
-        <div class="container">
-            <h2 class="section-title" data-ar="أرقام ومقررات النسخة الأولى" data-en="1st Edition Numbers & Courses">أرقام ومقررات النسخة الأولى</h2>
-            
-            <div class="stats-container">
-
-                <div class="stat-box">
-                    <h3>11</h3>
-                    <p data-ar="مشروعاً مميزاً" data-en="Featured Projects">مشروعاً مميزاً</p>
+            <!--<p class="edition-crumb">-->
+                <!--<a href="index.html#editions" data-ar="نسخ المعرض" data-en="Fair Editions">نسخ المعرض</a>-->
+                <!--<span aria-hidden="true">/</span>-->
+                <!--<span data-ar="النسخة الأولى" data-en="1st Edition">النسخة الأولى</span>-->
+            <!--</p>-->
+            <div class="edition-heading">
+                <span class="edition-hero-num" aria-hidden="true">01</span>
+                <div>
+                    <h1 data-ar="النسخة الأولى من معرض عالمات الحاسب " data-en="The 1st Edition of Computer Scientists Fair ">النسخة الأولى من معرض عالمات الحاسب </h1>
+                    <p class="edition-date" data-ar="الفصل الأول 1447هـ · 2025" data-en="First Semester 1447 AH · 2025">الفصل الأول 1447هـ · 2025</p>
                 </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <h3>10</h3>
+                    <p data-ar="مشروعاً مشاركاً" data-en="Participating Projects">مشروعاً مشاركاً</p>
+                </div>
+                <a href="#projects" class="stat-box stat-link">
+                    <h3>5</h3>
+                    <p data-ar="مقررات مشاركة" data-en="Participating Courses">مقررات مشاركة</p>
+                </a>
                 <div class="stat-box">
                     <h3>41</h3>
                     <p data-ar="طالبة مشاركة" data-en="Participating Students">طالبة مشاركة</p>
@@ -56,30 +71,53 @@
                     <p data-ar="زائرة للمعرض" data-en="Fair Visitors">زائرة للمعرض</p>
                 </div>
             </div>
-
-            <div class="courses-wrapper">
-                <h3 class="courses-title" data-ar="استهلت النسخة الأولى بمشاركة 5 مقررات:" data-en="The first edition launched with 5 courses:">استهلت النسخة الأولى بمشاركة 5 مقررات:</h3>
-                <ul class="courses-list">
-                    <li><span class="course-code" data-ar="عال 304" data-en="CSC 304">عال 304</span> <span data-ar="أخلاقيات الحوسبة وطرق البحث" data-en="Ethical Issues in Computing & Research Methods">أخلاقيات الحوسبة وطرق البحث</span></li>
-                    <li><span class="course-code" data-ar="عال 340" data-en="CSC 340">عال 340</span> <span data-ar="لغات البرمجة والترجمة" data-en="Programming Languages and Compilation">لغات البرمجة والترجمة</span></li>
-                    <li><span class="course-code" data-ar="عال 489" data-en="CSC 489">عال 489</span> <span data-ar="مواضيع مختارة في علوم الحاسب (الرؤية الحاسوبية)" data-en="Selected Topics in CS (Computer Vision)">مواضيع مختارة في علوم الحاسب (الرؤية الحاسوبية)</span></li>
-                    <li><span class="course-code" data-ar="عال 462" data-en="CSC 462">عال 462</span> <span data-ar="تعلم الآلة" data-en="Machine Learning">تعلم الآلة</span></li>
-                    <li><span class="course-code" data-ar="عال 440" data-en="CSC 440">عال 440</span> <span data-ar="التفاعلية بين الإنسان والحاسب" data-en="Human Computer Interaction">التفاعلية بين الإنسان والحاسب</span></li>
-                </ul>
-            </div>
         </div>
     </section>
 
+
       <section class="projects-section" id="projects">
         <div class="container">
-            <h2 class="section-title" data-ar="أبرز مشاريع النسخة الأولى" data-en="Highlighted Projects">أبرز مشاريع النسخة الأولى</h2>
-            
+            <h2 class="section-title" data-ar="المشاريع المشاركة" data-en="Participating Projects">المشاريع المشاركة</h2>
+
+            <div class="course-filter" role="group" aria-label="تصفية المشاريع حسب المقرر">
+                <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
+                    <span data-ar="الكل" data-en="All">الكل</span>
+                    <span class="chip-count">10</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="440" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 440" data-en="CSC 440">عال 440</span>
+                    <span data-ar="التفاعلية بين الإنسان والحاسب" data-en="Human Computer Interaction">التفاعلية بين الإنسان والحاسب</span>
+                    <span class="chip-count">5</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="304" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 304" data-en="CSC 304">عال 304</span>
+                    <span data-ar="أخلاقيات الحوسبة وطرق البحث" data-en="Ethical Issues in Computing & Research Methods">أخلاقيات الحوسبة وطرق البحث</span>
+                    <span class="chip-count">2</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="340" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 340" data-en="CSC 340">عال 340</span>
+                    <span data-ar="لغات البرمجة والترجمة" data-en="Programming Languages and Compilation">لغات البرمجة والترجمة</span>
+                    <span class="chip-count">1</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="489" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 489" data-en="CSC 489">عال 489</span>
+                    <span data-ar="مواضيع مختارة في علوم الحاسب (الرؤية الحاسوبية)" data-en="Selected Topics in CS (Computer Vision)">مواضيع مختارة في علوم الحاسب (الرؤية الحاسوبية)</span>
+                    <span class="chip-count">1</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="462" aria-pressed="false">
+                    <span class="course-code" data-ar="عال 462" data-en="CSC 462">عال 462</span>
+                    <span data-ar="تعلم الآلة" data-en="Machine Learning">تعلم الآلة</span>
+                    <span class="chip-count">1</span>
+                </button>
+            </div>
+
+
             <div class="projects-grid">
-                
-                <div class="project-card" style="border: 2px solid #ffd700; box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);">
+
+                <div class="project-card" data-course="489" style="border: 2px solid #F634E6; box-shadow: 0 10px 25px rgba(246, 52, 230, 0.25);">
                     <img src="images/ComputerVision.jpeg" alt="ركن مشروع لغة الإشارة" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="👑 أفضل مشروع في المعرض" data-en="👑 Best Project in Fair">👑 أفضل مشروع في المعرض</span>
+                        <span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="👑 أفضل مشروع في المعرض" data-en="👑 Best Project in Fair">👑 أفضل مشروع في المعرض</span>
                         <span class="badge" data-ar="عال 489 - الرؤية الحاسوبية" data-en="CSC 489 - Computer Vision">عال 489 - الرؤية الحاسوبية</span>
                         <h3 data-ar="التعرف على أحرف لغة الإشارة العربية 🧏🏽‍♀️" data-en="Arabic Sign Language Detection 🧏🏽‍♀️">التعرف على أحرف لغة الإشارة العربية 🧏🏽‍♀️</h3>
                         <p data-ar="نظام رؤية حاسوبية يعتمد على نماذج (YOLO) لاكتشاف وتصنيف حروف لغة الإشارة العربية التي تظهر بالكاميرا الموجودة على الحاسب المحمول." data-en="A computer vision system capable of detecting Arabic Sign Language (ArSL) letters from a webcam feed using YOLO.">نظام رؤية حاسوبية يعتمد على نماذج (YOLO) لاكتشاف وتصنيف حروف لغة الإشارة العربية التي تظهر بالكاميرا الموجودة على الحاسب المحمول.</p>
@@ -90,14 +128,14 @@
                     </div>
                 </div>
 
-                <div class="project-card" style="border: 2px solid #ffd700;">
+                <div class="project-card" data-course="440" style="border: 2px solid #F634E6;">
                     <img src="images/Bloomind.jpeg" alt="ركن مشروع Bloomind Garden" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/bloomind2.jpeg" alt="ركن مشروع Bloomind Garden" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/bloomind3.jpeg" alt="ركن مشروع Bloomind Garden" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Bloomind4.jpeg" alt="ركن مشروع Bloomind Garden" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/bloomind5.jpeg" alt="ركن مشروع Bloomind Garden" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="🏆 أفضل مشروع - عال 440" data-en="🏆 Best Project - CSC 440">🏆 أفضل مشروع - عال 440</span>
+                        <span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="🏆 أفضل مشروع - عال 440" data-en="🏆 Best Project - CSC 440">🏆 أفضل مشروع - عال 440</span>
                         <span class="badge" data-ar="التفاعلية بين الإنسان والحاسب" data-en="Human Computer Interaction">التفاعلية بين الإنسان والحاسب</span>
                         <h3 data-ar="Bloomind Garden 🌿🌸" data-en="Bloomind Garden 🌿🌸">Bloomind Garden 🌿🌸</h3>
                         <p data-ar="تصميم واجهة مستخدم لتطبيق تدوين عاطفي لتوثيق اللحظات كحديقة رقمية شخصية تتحول فيها الذكريات لنبتة تزدهر لتجربة بصرية هادئة." data-en="An emotional journaling app dedicated to documenting beautiful moments as a personal digital garden.">تصميم واجهة مستخدم لتطبيق تدوين عاطفي لتوثيق اللحظات كحديقة رقمية شخصية تتحول فيها الذكريات لنبتة تزدهر لتجربة بصرية هادئة.</p>
@@ -108,11 +146,11 @@
                     </div>
                 </div>
 
-                <div class="project-card" style="border: 2px solid #ffd700;">
+                <div class="project-card" data-course="304" style="border: 2px solid #F634E6;">
                     <img src="images/Alexa.jpeg" alt="ركن مشروع ألكسا" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Alexa2.jpeg" alt="ركن مشروع ألكسا" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="🏆 أفضل مشروع - عال 304" data-en="🏆 Best Project - CSC 304">🏆 أفضل مشروع - عال 304</span>
+                        <span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="🏆 أفضل مشروع - عال 304" data-en="🏆 Best Project - CSC 304">🏆 أفضل مشروع - عال 304</span>
                         <span class="badge" data-ar="أخلاقيات الحوسبة" data-en="Ethical Issues">أخلاقيات الحوسبة</span>
                         <h3 data-ar="تحليل الجوانب الأخلاقية لاستعمال ألكسا 🔊🤖" data-en="Surveillance in Smart Home: Amazon Alexa 🔊🤖">تحليل الجوانب الأخلاقية لاستعمال ألكسا 🔊🤖</h3>
                         <p data-ar="بحث يدعو لإعادة النظر في الجوانب الأخلاقية للمساعدات الصوتية، محللاً التسجيلات غير المقصودة، والتهديدات الأمنية لضمان الخصوصية والرفاهية." data-en="Research exploring the ethical implications arising from the use of Alexa devices, focusing on privacy and security.">بحث يدعو لإعادة النظر في الجوانب الأخلاقية للمساعدات الصوتية، محللاً التسجيلات غير المقصودة، والتهديدات الأمنية لضمان الخصوصية والرفاهية.</p>
@@ -123,10 +161,10 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="462">
                     <img src="images/connect4.jpeg" alt="ركن مشروع الأربعة تربح" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
-                        <span class="badge" style="background-color: #ffd700; color: #2b1b54;" data-ar="🏆 الفائز في مسابقة Kaggle" data-en="🏆 The Winner of Kaggle Competition"> 🏆 الفائز في مسابقة Kaggle </span>
+                        <!--<span class="badge" style="background-color: #AFFFDA; color: #2D147C;" data-ar="🏆 الفائز في مسابقة Kaggle" data-en="🏆 The Winner of Kaggle Competition"> 🏆 الفائز في مسابقة Kaggle </span>-->
                         <span class="badge" data-ar="عال 462 - تعلم الآلة" data-en="CSC 462 - Machine Learning">عال 462 - تعلم الآلة</span>
                         <h3 data-ar="الأربعة تربح 🔴 🟡" data-en="Connect 4 AI 🔴 🟡">الأربعة تربح 🔴 🟡</h3>
                         <p data-ar="نموذج ذكاء اصطناعي درب بأسلوب التعلم التجميعي، ليتنبأ بالحركة التالية الأمثل للفوز بلعبة الأربعة تربح، مع واجهة رسومية تفاعلية لتجربة اللعب." data-en="An AI model based on Ensemble Learning combined to predict the optimal next move in Connect 4.">نموذج ذكاء اصطناعي درب بأسلوب التعلم التجميعي، ليتنبأ بالحركة التالية الأمثل للفوز بلعبة الأربعة تربح، مع واجهة رسومية تفاعلية لتجربة اللعب.</p>
@@ -137,7 +175,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="440">
                     <img src="images/mogamarat01.jpeg" alt="ركن مشروع مغامرات 01" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/mogamarat012.jpeg" alt="مشروع مغامرات 01" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/mogamarat01ui.jpeg" alt="ركن مشروع مغامرات 01" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -152,7 +190,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="340">
                     <img src="images/complier.jpeg" alt="ركن مشروع مترجم TINY" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
                         <span class="badge" data-ar="عال 340 - لغات البرمجة والترجمة" data-en="CSC 340 - Compilers">عال 340 - لغات البرمجة والترجمة</span>
@@ -165,7 +203,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="440">
                     <img src="images/Sunbulah.jpeg" alt="مشروع سنبلة" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Sunbulah2.jpeg" alt="مشروع سنبلة" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Sunbulah3.jpeg" alt="مشروع سنبلة" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
@@ -180,7 +218,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="304">
                     <img src="images/google.jpeg" alt="ركن مشروع خرائط جوجل" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/ethicsGoogle1.jpeg" alt=" مشروع خرائط جوجل" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
@@ -194,7 +232,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="440">
                     <img src="images/Remind.jpeg" alt="مشروع Remind" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <img src="images/Remind2.jpeg" alt="مشروع Remind" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
@@ -208,7 +246,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-course="440">
                     <img src="images/familyTime.jpeg" alt="مشروع Family time" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #eee;">
                     <div class="project-content">
                         <span class="badge" data-ar="عال 440 - التفاعلية بين الإنسان والحاسب" data-en="CSC 440 - HCI">عال 440 - التفاعلية بين الإنسان والحاسب</span>
@@ -225,12 +263,65 @@
         </div>
     </section>
 
+    <!-- Organizing Team Section -->
+    <section class="edition-details" id="team">
+        <div class="container">
+            <h2 class="section-title" data-ar="فريق عمل معرض عالمات الحاسب" data-en="Computer Scientists Project Fair Team">
+                فريق عمل معرض عالمات الحاسب
+            </h2>
+
+            <div class="projects-grid">
+                <!-- Supervisor -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 data-ar=" الجوهرة العبداللطيف" data-en="Dr. Aljawharah Alabdullatif ">
+                            د.الجوهرة العبداللطيف
+                        </h3>
+                        <ul class="team-names">
+                            <li data-ar="د.الجوهرة العبداللطيف" data-en="A">أ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Founding Team -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 data-ar="الفريق المؤسس" data-en="Founding Team">الفريق المؤسس</h3>
+                        <ul class="team-names">
+                            <li data-ar="عائشة ريكلي" data-en="Aicha Rikli">عائشة ريكلي</li>
+                            <li data-ar="أمل السعدون" data-en="Amal Alsaadoun">أمل السعدون</li>
+                            <li data-ar="إيمان قائد" data-en="Eman ameen">إيمان قائد</li>
+                            <li data-ar="شادن النعمان" data-en="Shaden alnuman">شادن النعمان</li>
+                            <li data-ar="غيداء الزيدان" data-en=" Ghaida Alzaidan">غيداء الزيدان</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Organizing Team -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3 data-ar="فريق التنظيم" data-en="Organizing Team">فريق التنظيم</h3>
+                        <ul class="team-names">
+                            <li data-ar="فاطمه المهذل" data-en="Fatimah Almehthel">فاطمه المهذل</li>
+                            <li data-ar="جنى سعد بن عويس" data-en="Jana Mushabbab Asiri">جنى سعد بن عويس</li>
+                            <li data-ar="ريما الشويمان" data-en="Reema Alshowiman">ريما الشويمان</li>
+                            <li data-ar="إيلاف البلالي" data-en="Elaf Albelali">إيلاف البلالي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
     <footer>
         <div class="container">
             <p><span data-ar="جميع الحقوق محفوظة &copy; " data-en="All rights reserved &copy; ">جميع الحقوق محفوظة &copy; </span><span id="year"></span> | <span data-ar="معرض العالمات - جامعة الملك سعود" data-en="Computer Scientists Fair - KSU">معرض العالمات - جامعة الملك سعود</span></p>
             <a href="https://www.linkedin.com/company/ksu-cs-fair-maarad-aalimat-alhasib" target="_blank" class="linkedin-link" data-ar="تابعونا على LinkedIn" data-en="Follow us on LinkedIn">تابعونا على LinkedIn</a>
             <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;" data-ar="صُنع بحب لدعم إبداعاتكم 💙 — فريق معرض عالمات الحاسب&nbsp;👩🏻‍💻&rlm;" data-en="Made with love to support your creativity 💙 — Computer Scientists Fair Team 👩🏻‍💻">صُنع بحب لدعم إبداعاتكم 💙 — فريق معرض عالمات الحاسب&nbsp;👩🏻‍💻&rlm;</p>
-        </div> 
+        </div>
     </footer>
 
     <script src="script.js"></script>
