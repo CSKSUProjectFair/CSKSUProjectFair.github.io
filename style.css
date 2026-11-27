@@ -679,35 +679,29 @@ footer {
     background-color: var(--footer-bg);
     color: var(--chrome-text);
     text-align: center;
-    padding: 28px 0;
+    padding: 30px 0;
     margin-top: 40px;
     border-top: 2px solid var(--secondary-color);
 }
 
-footer p {
-    overflow-wrap: break-word;
-}
-
 .footer-credit {
-    margin-top: 12px;
+    margin-top: 15px;
     font-size: 0.9rem;
-    opacity: 0.85;
+    opacity: 0.8;
 }
 
 .linkedin-link {
     color: var(--secondary-color);
     text-decoration: none;
-    display: inline-block;
+    display: block;
     margin-top: 10px;
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-weight: bold;
     transition: text-shadow 0.3s;
 }
 
 .linkedin-link:hover {
     text-shadow: 0 0 10px var(--secondary-color);
 }
-
 
 /* =========================================================
    7. LANDING PAGE (body.welcome-page): pixel / arcade look
@@ -716,6 +710,8 @@ footer p {
     overflow: hidden;
     padding-bottom: 44px;
     background:
+
+
         radial-gradient(1.5px 1.5px at 12% 22%, rgba(var(--star-1), .6), transparent),
         radial-gradient(1px 1px at 33% 68%, rgba(var(--star-1), .45), transparent),
         radial-gradient(1.5px 1.5px at 58% 14%, rgba(var(--star-2), .5), transparent),
