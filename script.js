@@ -1,7 +1,12 @@
+/* =========================================
+   Nav: smooth scroll for in-page links
+   (the editions dropdown toggle handles its own click)
+   ========================================= */
 document.querySelectorAll('nav ul a').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
+        if (this.id === 'editionsDropdownToggle') return; // dropdown handles its own click
         const href = this.getAttribute('href');
-        if (href.startsWith('#')) {
+        if (href && href.startsWith('#')) {
             e.preventDefault();
             const targetId = href.substring(1);
             const targetElement = document.getElementById(targetId);
@@ -15,6 +20,9 @@ document.querySelectorAll('nav ul a').forEach(anchor => {
     });
 });
 
+/* =========================================
+   Editions dropdown
+   ========================================= */
 const editionsDropdownToggle = document.getElementById('editionsDropdownToggle');
 const editionsDropdownMenu = document.getElementById('editionsDropdownMenu');
 
@@ -32,11 +40,17 @@ if (editionsDropdownToggle && editionsDropdownMenu) {
     });
 }
 
+/* =========================================
+   Footer year
+   ========================================= */
 const yearEl = document.getElementById('year');
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
 }
 
+/* =========================================
+   Theme (light / dark)
+   ========================================= */
 const themeToggle = document.getElementById('theme-toggle');
 const htmlElement = document.documentElement;
 
@@ -77,6 +91,9 @@ if (themeToggle) {
     });
 }
 
+/* =========================================
+   Language (Arabic / English)
+   ========================================= */
 const langToggle = document.getElementById('lang-toggle');
 let currentLang = localStorage.getItem('lang') || 'ar';
 
@@ -114,6 +131,43 @@ if (langToggle) {
 // 10:00 Riyadh time (UTC+3) -> the same moment for every visitor, wherever they are
 const launchDate = new Date('2026-12-03T10:00:00+03:00').getTime();
 window.CSF_LAUNCH_DATE = launchDate; // shared with intro.js
+
+function updateCountdown() {
+    const now = Date.now();
+    const distance = launchDate - now;
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    if (distance < 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    daysEl.textContent = String(days).padStart(2, '0');
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    const sTxt = String(seconds).padStart(2, '0');
+    if (secondsEl.textContent !== sTxt) {
+        secondsEl.textContent = sTxt;
+        secondsEl.classList.remove('flip'); void secondsEl.offsetWidth; secondsEl.classList.add('flip'); // arcade flicker
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 /* =========================================
    Registration countdown (independent of the launch date)
@@ -160,51 +214,11 @@ if (!updateRegistration()) {
     }, 1000);
 }
 
-function updateCountdown() {
-    const now = new Date().getTime();
-    updateRegistrationCountdown(now);
-
-    const distance = launchDate - now;
-
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
-
-    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-    if (distance < 0) {
-        daysEl.textContent = "00";
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
-        return;
-    }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minutesEl.textContent = String(minutes).padStart(2, '0');
-    const sTxt = String(seconds).padStart(2, '0');
-    if (secondsEl.textContent !== sTxt) {
-        secondsEl.textContent = sTxt;
-        secondsEl.classList.remove('flip'); void secondsEl.offsetWidth; secondsEl.classList.add('flip'); // arcade flicker
-    }
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
 /* =========================================
    Add to calendar (.ics download)
    Times are UTC. Riyadh = UTC+3, so 10:00 Riyadh = 07:00Z.
    TODO: set the real end time / location (assumed 10:00 -> 16:00 Riyadh).
    ========================================= */
-
 const CAL = {
     start: '20261203T070000Z',
     end:   '20261203T130000Z',
@@ -250,6 +264,8 @@ function addToCalendar() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
+const calBtn = document.getElementById('add-to-cal');
+if (calBtn) calBtn.addEventListener('click', addToCalendar);
 
 /* =========================================
    Edition pages: filter projects by course
