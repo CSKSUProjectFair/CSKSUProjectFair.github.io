@@ -934,6 +934,17 @@ footer {
     opacity: 0.92;
 }
 
+.reg-timer[hidden] { display: none; }
+
+.px-btn-reg.is-closed {
+    --c: #7A7A8C;
+    --ledge: #4A4A5A;
+    color: #FFFFFF;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(0.4);
+}
+
 .edition-selection-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px));
