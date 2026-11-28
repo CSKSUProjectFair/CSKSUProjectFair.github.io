@@ -906,7 +906,16 @@ footer {
 .px-btn-reg:active {
     box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c), 0 3px 0 0 var(--ledge);
 }
+.reg-timer[hidden] { display: none; }
 
+.px-btn-reg.is-closed {
+    --c: #7A7A8C;
+    --ledge: #4A4A5A;
+    color: #FFFFFF;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(0.4);
+}
 .reg-timer {
     gap: 6px;
     margin-top: 2px;
