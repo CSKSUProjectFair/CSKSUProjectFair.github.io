@@ -13,13 +13,15 @@
 
     <header>
         <div class="container header-content">
-             <a href="index.html">
-                <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" data-logo-light="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" data-logo-dark="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/logo-new-dark.png" alt="شعار معرض العالمات - النسخة الثانية" class="logo">
-             </a>
+            <a href="index.html">
+                            <img src="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png" data-logo-light="https://raw.githubusercontent.com/CSKSUProjectFair/logos/main/300px.png"
+                                data-logo-dark="assets/logo-new-dark.png" alt="شعار معرض العالمات" class="logo">
+                         </a>
             <nav>
                 <ul>
                     <li><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
-                    <!--<li><a href="index.html#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>-->
+                    <li><a href="#about" data-ar="عن المعرض" data-en="About">عن المعرض</a></li>
+
                     <li class="dropdown">
                         <a href="#editions" id="editionsDropdownToggle" data-ar="نسخ المعرض ▾" data-en="Fair Editions ▾">نسخ المعرض ▾</a>
                         <ul class="dropdown-menu" id="editionsDropdownMenu">
@@ -27,9 +29,8 @@
                             <li><a href="edition2.html" data-ar="النسخة الثانية" data-en="2nd Edition">النسخة الثانية</a></li>
                         </ul>
                     </li>
-                    <!--<li><a href="#projects" data-ar="المشاريع المشاركة" data-en="Projects">المشاريع المشاركة</a></li>-->
                 </ul>
-                <div class="nav-controls">
+                <div class="nav-controls" style="border: none;">
                     <button id="lang-toggle" class="icon-btn">EN</button>
                     <button id="theme-toggle" class="icon-btn">🌙</button>
                 </div>
@@ -127,5 +128,8 @@
           document.getElementById("year").textContent = new Date().getFullYear();
         </script>
 
+
+    <script src="script.js"></script>
+    <script src="intro.js"></script> <!-- 3rd-edition intro: remove after the campaign -->
 </body>
 </html>
