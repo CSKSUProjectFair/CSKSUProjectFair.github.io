@@ -113,46 +113,51 @@ if (langToggle) {
    ========================================= */
 // 10:00 Riyadh time (UTC+3) -> the same moment for every visitor, wherever they are
 const launchDate = new Date('2026-12-03T10:00:00+03:00').getTime();
-const registrationDeadline = new Date('2026-12-01T10:00:00+03:00').getTime(); // closes 2 days before launch
 window.CSF_LAUNCH_DATE = launchDate; // shared with intro.js
 
-function updateRegistrationCountdown(now) {
-    const registerButton = document.getElementById('register-btn');
-    const regTimerEl = document.getElementById('reg-timer');
-    if (!registerButton || !regTimerEl) return;
+/* =========================================
+   Registration countdown (independent of the launch date)
+   Deadline: Dec 1, 2026 at 9:00 PM Riyadh time (UTC+3)
+   ========================================= */
+const REG_DEADLINE = new Date('2026-12-01T21:00:00+03:00').getTime();
 
-    const remaining = registrationDeadline - now;
+function updateRegistration() {
+    const btn = document.getElementById('register-btn');
+    const timerEl = document.getElementById('reg-timer');
+    if (!btn || !timerEl) return true; // not on this page, nothing to do
+
+    const remaining = REG_DEADLINE - Date.now();
 
     if (remaining <= 0) {
-        registerButton.classList.add('is-closed');
-        registerButton.removeAttribute('href');
-        const labelEl = registerButton.querySelector('.reg-label');
-        if (labelEl) {
-            labelEl.setAttribute('data-ar', '🔒 انتهى وقت التسجيل');
-            labelEl.setAttribute('data-en', '🔒 Registration closed');
-            labelEl.textContent = currentLang === 'en' ? '🔒 Registration closed' : '🔒 انتهى وقت التسجيل';
+        btn.classList.add('is-closed');
+        btn.removeAttribute('href');
+        btn.removeAttribute('target');
+        btn.setAttribute('aria-disabled', 'true');
+        timerEl.hidden = true;
+
+        const label = btn.querySelector('.reg-label');
+        if (label) {
+            // update the data attributes too, so the language toggle keeps the closed text
+            label.setAttribute('data-ar', '🔒 انتهى وقت التسجيل');
+            label.setAttribute('data-en', '🔒 Registration closed');
+            label.textContent = currentLang === 'en' ? '🔒 Registration closed' : '🔒 انتهى وقت التسجيل';
         }
-        regTimerEl.hidden = true;
-        return;
+        return true; // finished, stop the interval
     }
 
-    regTimerEl.hidden = false;
-
-    const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
-
     const pad = n => String(n).padStart(2, '0');
-    const daysEl = document.getElementById('reg-days');
-    const hoursEl = document.getElementById('reg-hours');
-    const minutesEl = document.getElementById('reg-minutes');
-    const secondsEl = document.getElementById('reg-seconds');
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = pad(v); };
+    set('reg-days',    Math.floor(remaining / 86400000));
+    set('reg-hours',   Math.floor((remaining % 86400000) / 3600000));
+    set('reg-minutes', Math.floor((remaining % 3600000) / 60000));
+    set('reg-seconds', Math.floor((remaining % 60000) / 1000));
+    return false;
+}
 
-    if (daysEl) daysEl.textContent = pad(days);
-    if (hoursEl) hoursEl.textContent = pad(hours);
-    if (minutesEl) minutesEl.textContent = pad(minutes);
-    if (secondsEl) secondsEl.textContent = pad(seconds);
+if (!updateRegistration()) {
+    const regInterval = setInterval(() => {
+        if (updateRegistration()) clearInterval(regInterval);
+    }, 1000);
 }
 
 function updateCountdown() {
@@ -245,9 +250,6 @@ function addToCalendar() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
-const calBtn = document.getElementById('add-to-cal');
-if (calBtn) calBtn.addEventListener('click', addToCalendar);
-updateCountdown();
 
 /* =========================================
    Edition pages: filter projects by course
