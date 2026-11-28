@@ -692,11 +692,25 @@ a.stat-link {
 }
 
 .sponsor-logo-box {
-    display: inline-block;
-    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 20px;   /* auto left and right = centered */
     padding: 14px 24px;
-    background: #FFFFFF; /* keeps the logo readable in dark mode */
+    background: #FFFFFF;
     border-radius: 12px;
+}
+
+.sponsor-logo {
+    display: block;
+    margin: 0 auto;
+    max-width: min(100%, 220px);
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 .sponsor-social {
@@ -737,6 +751,8 @@ a.stat-link {
     max-width: 560px;
     margin: 0 auto;
     font-size: 1.05rem;
+    text-align: center;
+
 }
 
 
