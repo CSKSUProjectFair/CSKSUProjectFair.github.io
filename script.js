@@ -113,7 +113,7 @@ if (langToggle) {
    ========================================= */
 // 10:00 Riyadh time (UTC+3) -> the same moment for every visitor, wherever they are
 const launchDate = new Date('2026-12-03T10:00:00+03:00').getTime();
-const registrationDeadline = new Date('2026-12-01T10:00:00+03:00').getTime(); // closes 2 days before launch
+const registrationDeadline = new Date('2026-12-01T22:00:00+03:00).getTime(); 
 window.CSF_LAUNCH_DATE = launchDate; // shared with intro.js
 
 function updateRegistrationCountdown(now) {
