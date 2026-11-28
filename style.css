@@ -691,17 +691,37 @@ a.stat-link {
     margin-bottom: 20px;
 }
 
-.sponsor-logo-link {
+.sponsor-logo-box {
     display: inline-block;
     margin-bottom: 20px;
     padding: 14px 24px;
     background: #FFFFFF; /* keeps the logo readable in dark mode */
     border-radius: 12px;
-    transition: transform 0.2s ease;
 }
 
-.sponsor-logo-link:hover {
+.sponsor-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 18px;
+    color: var(--title-color);
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sponsor-social span {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.sponsor-social:hover {
     transform: translateY(-3px);
+    color: var(--accent-magenta);
+    border-color: var(--accent-magenta);
 }
 
 .sponsor-logo {
