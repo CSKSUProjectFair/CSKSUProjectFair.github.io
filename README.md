@@ -8,7 +8,7 @@
 
 ## 🎯 About the Project
 
-The Computer Science Project Fair is a student-led initiative organized by Computer Science students at King Saud University. Launched in 1447 AH (2025), the fair provides a platform for showcasing outstanding student projects developed throughout their academic journey.
+The Computer Science Project Fair is a student-led initiative organized by the Female Computer Science students at King Saud University. Launched in 1447 AH (2025), the fair provides a platform for showcasing outstanding student projects developed throughout their academic journey.
 
 The website was created to serve as a digital platform that highlights students' creativity, innovation, and technical achievements while making their work accessible to a wider audience.
 
