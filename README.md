@@ -43,6 +43,7 @@ The website was developed by:
 
 - [Leena Alonayq](https://github.com/lollileeno)
 - [Aicha Rikli](https://github.com/AichaRi)
+- [Shaden Alnuman] (https://github.com/cshadenk)
 
 ## 🤝 Acknowledgments
 
